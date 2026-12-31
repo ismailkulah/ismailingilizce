@@ -21,7 +21,7 @@ const Coach=(()=>{
      if(job!==current)return
      const audio=decoded.getChannelData(0).slice()
      if(!worker){
-       worker=new Worker('./voice-worker.js?v=talk1')
+       worker=new Worker('./voice-worker.js?v=lab1')
        worker.onerror=fail
        worker.onmessage=({data})=>{
          if(!job)return
@@ -48,6 +48,7 @@ const Coach=(()=>{
    <p>Örneğini dinlemek için kelimeye dokun.${weak.length?' Turuncu kelimeleri tekrar dene.':''}</p>
    ${weak.map(item=>`<div class="coachRow"><b lang="en">${esc(item.word)}</b><button data-slower="${result.items.indexOf(item)}">▶ Yavaş</button>${q.id?`<button data-drill="${result.items.indexOf(item)}">Tek çalış</button>`:''}</div>`).join('')}
    <p class="fine">Puan ses benzerliğini tahmin eder. Aksan, bağlanan sesler ve gürültü sonucu etkileyebilir.</p>`
+   panel.insertAdjacentHTML('beforeend',Practice.report(result))
    q.words=result.items
    panel.scrollIntoView({block:'nearest'})
  }

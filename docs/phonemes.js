@@ -26,7 +26,7 @@ function comparePhones(text, heard, dictionary) {
        row=next
      }
      row.forEach(({cost,start},j)=>{
-       if(!best[j]||cost<best[j].cost)best[j]={cost,start,length:target.length}
+       if(!best[j]||cost<best[j].cost)best[j]={cost,start,length:target.length,target}
      })
    }
    paths.push(best);prior=best
@@ -34,10 +34,12 @@ function comparePhones(text, heard, dictionary) {
  let end=heard.length, total=0
  const items=[]
  for(let i=words.length-1;i>=0;i--){
-   const {cost,start,length}=paths[i][end]
+   const {cost,start,length,target}=paths[i][end]
    const delta=cost-(i?paths[i-1][start].cost:0)
    const score=Math.max(0,Math.round(100*(1-delta/length)))
-   items.unshift({word:words[i],score,missing:start===end})
+   const sounds=heard.slice(start,end)
+   const focus=sounds.length===length?target.find((x,j)=>sounds[j]!==x):null
+   items.unshift({word:words[i],score,missing:start===end,focus})
    total+=length;end=start
  }
  const score=Math.max(0,Math.round(100*(1-prior[heard.length].cost/total)))

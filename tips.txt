@@ -34,3 +34,15 @@ I see your point, but …|İtiraz etmeden önce karşındakinin görüşünü an
 I'm sorry it came across as …|Niyetinden farklı algılanan bir sözü açıklarken nasıl duyulduğunu kabul et.
 Am I right in thinking …?|Varsayımını karşı tarafa teyit ettirmek için ardından tam bir cümle getir.
 Would it help if I …?|Önerini nazikçe sınamak için “if I” sonrasında geçmiş zaman kullan. Öneri gelecekle ilgili olabilir.
+Is there a show at …?|Bir saat sorarken at kullan. Saat yerine gün sorarsan on kullan.
+Can I keep it for …?|Bir şeyin sende kalacağı süreyi for ile belirt.
+Do you have any …?|Bir ürünü sorarken any sonrasında çoğul ya da sayılamayan bir isim getir.
+How often do you …?|Sıklık sorularına once a week veya every Sunday gibi ifadelerle cevap ver.
+Does it come with …?|Bir ürün ya da hizmete nelerin dahil olduğunu sor.
+I have a question about …|Konuya girmek için about sonrasına sormak istediğin konuyu getir.
+Are we allowed to …?|İzin olup olmadığını sorarken to sonrasında yalın fiil kullan.
+It keeps …|Tekrar eden bir sorunu anlatırken keep sonrasında fiile -ing ekle.
+I'd like to get better at …|Bir beceriden söz ederken at sonrasında fiili -ing ile kullan.
+Could you go over … again?|Birinin bir konuyu yeniden açıklamasını rica et.
+Would you be open to …?|Bir uzlaşma önerirken to sonrasında isim ya da -ing biçiminde bir fiil kullan.
+I wouldn't rule out …|Bir olasılığı dışlamadığını belirtmek için ardından isim veya -ing biçiminde bir fiil getir.

@@ -1,5 +1,5 @@
 'use strict'
-importScripts('./phonemes.js','./vendor/ort.wasm.min.js')
+importScripts('./phonemes.js?v=lab1','./rhythm.js?v=lab1','./vendor/ort.wasm.min.js')
 ort.env.wasm.numThreads=1
 ort.env.wasm.wasmPaths=new URL('./vendor/',self.location.href).href
 const modelURL='https://huggingface.co/ron-jo/hubert-base-phoneme-en-onnx/resolve/f3bb2cd6e990ec859a9a2f7bb5e29d083893dd41/hubert_phoneme_int8.onnx'
@@ -33,7 +33,7 @@ async function model(){
  if(sha!==digest){await store?.delete(modelURL);throw Error('download')}
  if(!saved&&store)try{await store.put(modelURL,new Response(bytes))}catch{}
  tell('Ses modeli hazırlanıyor…')
- dict=await (await fetch('./phones.json?v=talk1')).json()
+ dict=await (await fetch('./phones.json?v=lab1')).json()
  session=await ort.InferenceSession.create(bytes,{executionProviders:['wasm'],graphOptimizationLevel:'all'})
 }
 function trim(data){
@@ -92,7 +92,9 @@ onmessage=async({data:{audio,text}})=>{
      i=end
    }
    if(!heard.length)return postMessage({error:'Konuşma algılanmadı. Daha sessiz bir yerde yeniden dene.'})
-   postMessage({result:comparePhones(text,heard,dict)})
+   const result=comparePhones(text,heard,dict)
+   result.rhythm=rhythm(data,result.items.length)
+   postMessage({result})
  }catch(e){
    console.warn('Voice analysis',e.message)
    postMessage({error:session?'Ses incelenemedi. Tekrar dene.':'Model açılamadı. Bağlantını ve cihazındaki boş alanı kontrol et.'})

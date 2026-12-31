@@ -23,6 +23,7 @@ function createConversation({mount,stopAll,setTarget,voiceTools}) {
      <h2>${resume?'Kaldığın yerden devam et':'Kahveni İngilizce sipariş et'}</h2>
      <p>${resume?esc(resume.title)+' · '+(resume.index+1)+' / '+resume.ids.length:'Beş kez sıra sende. Her yanıtta bir ayrıntıyı değiştir, sonra ipucusuz dene.'}</p>
      ${button(resume?'resume':'scene:0',resume?'Devam et →':'Kafede başla →','sun')}</div><div class="talkArt">${art(1)}${art(0)}</div></div>
+     ${Practice.links}
      <div class="talkTabs">${button('mode:learn','Öğren',db.mode==='learn'?'active':'')}${button('mode:role','Rol yap',db.mode==='role'?'active':'')}${button('saved','★ Favoriler · '+db.saved.length)}${button('weak','↻ Tekrar · '+db.weak.length)}</div>
      <p>${db.mode==='learn'?'Kalıbı dinle, renkli bölümü değiştir ve kendi sesinle çalış.':'Önce karşı tarafı dinle. İngilizce yanıtı görmeden kendi cümleni kur, ardından örneği aç.'}</p>
      <div class="talkFilters"><input id="findTalk" type="search" placeholder="Durum veya kalıp ara" aria-label="Konuşma ara">

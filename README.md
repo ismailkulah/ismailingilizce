@@ -44,3 +44,13 @@ Otomatik kontrol için aynı klasöre 16 kHz mono WAV biçiminde correct.wav (My
 Yıldızladığın ifadeler, yardım istediğin örnekler ve son çalışmanın konumu bu tarayıcıda tutulur. Seviye filtresi bu bölüm için bağımsızdır. [Konuşma koçu promptu](KONUSMA-PROMPTU.md) yeni durumlar hazırlamak için kullanılabilir. Senaryolar önceden yazılmıştır ve bir sohbet servisine gönderilmez.
 
 İçerik kaynağı scenes.txt ve tips.txt dosyalarıdır. Her durum için beş satır ve iki alternatif bulunur. İngilizce ve Türkçe satırlarda değişken bölümleri aynı sırayla köşeli parantez içine yaz. Derleme sırasında alternatiflerin telaffuz sözlüğünde karşılığı kontrol edilir.
+
+## Telaffuz koçu ve isteğe bağlı sohbet
+
+48 durum ve 480 örnek yanıt sohbet indirimi gerektirmez. Koç, son 500 denemenin tarihini, hedef kelimelerini, ses ipuçlarını ve puanlarını bu tarayıcıda saklar. Koç ekranından silinebilir. Ton, enerji ve duraklama ölçümleri tahminidir. Sesin en yüksek olduğu nokta doğru sözcük vurgusunu kanıtlamaz.
+
+AI sohbetinde **Modeli indir ve başla** yalnızca talep üzerine [Qwen2.5-0.5B-Instruct ONNX](https://huggingface.co/onnx-community/Qwen2.5-0.5B-Instruct/tree/22942cb7d7ba4cc81bb4673549ca4d4614469b5e) sözlüğünü ve int8 modelini indirir (519 MB). Tarayıcı belleği gereksinimi dosya boyutunu aşar. İndirme sunucusu bağlantı bilgilerini görür. Dosya özetleri yüklemeden önce denetlenir. Önbelleği silmek için sohbetten çıkıp AI sohbeti → Modeli sil yolunu izle.
+
+Son mesajlar bağlam olarak cihazdaki modele verilir. Uygulama sohbet geçmişini kalıcı olarak kaydetmez. Kişisel bilgi kullanma. Dikte yalnız yerel tanımayı destekleyen tarayıcılarda denenir. Dinleme için cihazda İngilizce ses gerekir. Dil bilgisi kuralları sınırlıdır, model de hata yapabilir.
+
+Testler için node check-dialogues.cjs, node conversation-test.cjs ve node practice-test.cjs çalıştır. CHAT=1 node practice-test.cjs gerçek modeli indirir ve örnek bir yanıt ile düzeltmeyi sınar.

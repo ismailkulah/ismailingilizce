@@ -249,3 +249,87 @@ Was there anything in particular?|Özellikle bir şey var mıydı?|I'd value you
 Some sections felt rushed.|Bazı bölümler aceleye gelmiş gibiydi.|Could you pinpoint [where I lost you/which parts felt rushed]?|[Hangi noktada anlatımın koptuğunu/Hangi kısımların aceleye geldiğini] tam olarak söyleyebilir misiniz?
 The transition to the results was abrupt.|Sonuçlara geçiş birdenbire oldu.|Would it help if I [added a summary/paused between sections]?|[Bir özet eklesem/Bölümler arasında duraksasam] faydası olur mu?
 That would make a difference.|Bu fark yaratır.|I'll take that into account when I [revise the slides/rehearse next time].|[Slaytları düzenlerken/Bir dahaki provada] bunu dikkate alacağım.
+
+A|Sosyal hayat|🎬|Sinema bileti al|Gişe görevlisi
+Which movie would you like to see?|Hangi filmi izlemek istersiniz?|I'd like to see [the comedy/the new film].|[Komediyi/Yeni filmi] izlemek istiyorum.
+What time works for you?|Size hangi saat uyar?|Is there a show at [six/eight]?|[Altıda/Sekizde] seans var mı?
+How many tickets?|Kaç bilet?|[Two/Three] tickets, please.|[İki/Üç] bilet lütfen.
+Where would you like to sit?|Nerede oturmak istersiniz?|Can we sit [in the middle/near the back]?|[Ortada/Arkaya yakın] oturabilir miyiz?
+Would you like a snack?|Atıştırmalık ister misiniz?|Just [some popcorn/a small drink], thanks.|Sadece [biraz patlamış mısır/küçük bir içecek], teşekkürler.
+
+A|Günlük işler|📚|Kütüphaneden kitap al|Kütüphaneci
+Can I help you find something?|Bir şey bulmanıza yardım edeyim mi?|I'm looking for [a short story/a travel guide].|[Kısa bir öykü/Bir gezi rehberi] arıyorum.
+Which language do you prefer?|Hangi dili tercih edersiniz?|Do you have it in [English/French]?|[İngilizcesi/Fransızcası] var mı?
+Do you have a library card?|Kütüphane kartınız var mı?|Can I get one [today/online]?|[Bugün/İnternetten] kart alabilir miyim?
+Would you like to borrow this one?|Bunu ödünç almak ister misiniz?|Can I keep it for [a week/a month]?|[Bir hafta/Bir ay] bende kalabilir mi?
+When can you bring it back?|Ne zaman geri getirebilirsiniz?|I'll bring it back [next Friday/on Monday].|[Gelecek cuma/Pazartesi] geri getireceğim.
+
+A|Yeme içme|🥐|Fırında alışveriş|Fırıncı
+What smells good to you?|Sizce ne güzel kokuyor?|That [bread/cake] smells amazing.|Şu [ekmek/kek] harika kokuyor.
+What would you like today?|Bugün ne istersiniz?|Do you have any [fresh rolls/cheese pies]?|[Taze küçük ekmekleriniz/Peynirli turtalarınız] var mı?
+How many should I pack?|Kaç tane paketleyeyim?|I'll take [four/six] of those.|Onlardan [dört/altı] tane alayım.
+How would you like them packed?|Nasıl paketleyelim?|Could you put them in [a box/two bags]?|Onları [bir kutuya/iki poşete] koyar mısınız?
+Anything for tomorrow?|Yarın için bir şey ister misiniz?|Can I order [a loaf/a pie] for tomorrow?|Yarın için [bir somun ekmek/bir turta] sipariş edebilir miyim?
+
+A|Sosyal hayat|⚽|Birlikte spor yap|Takım arkadaşın
+What sport do you like?|Hangi sporu seviyorsun?|I love playing [tennis/soccer].|[Tenis/Futbol] oynamayı çok seviyorum.
+How often do you play?|Ne sıklıkla oynuyorsun?|I play [once a week/every Sunday].|[Haftada bir/Her pazar] oynuyorum.
+Are you free later?|Sonra müsait misin?|I'm free after [school/lunch].|[Okuldan/Öğle yemeğinden] sonra müsaitim.
+Where should we meet?|Nerede buluşalım?|Let's meet by [the park/the gym].|[Parkın/Spor salonunun] yanında buluşalım.
+What should I bring?|Ne getireyim?|Please bring [some water/a ball].|Lütfen [biraz su/bir top] getir.
+
+A|Ulaşım|🚲|Bisiklet kirala|Kiralama görevlisi
+What do you need?|Neye ihtiyacınız var?|I'd like to rent [a bike/two bikes].|[Bir bisiklet/İki bisiklet] kiralamak istiyorum.
+How long do you need it for?|Ne kadar süreliğine gerekli?|For [an hour/the whole day], please.|[Bir saatliğine/Tüm gün] lütfen.
+Is this size right?|Boyu uygun mu?|Can I try a [smaller/bigger] one?|Daha [küçük/büyük] bir tane deneyebilir miyim?
+Do you need anything else?|Başka ihtiyacınız var mı?|Does it come with a [lock/helmet]?|Yanında [kilit/kask] veriliyor mu?
+Where are you going?|Nereye gidiyorsunuz?|Is there a path to [the lake/the beach]?|[Göle/Plaja] giden bir yol var mı?
+
+A|Okul ve iş|📝|Ödev hakkında soru sor|Öğretmen
+What do you need help with?|Ne konuda yardım gerekiyor?|I have a question about [the homework/the test].|[Ödevle/Sınavla] ilgili bir sorum var.
+Which part is hard?|Hangi kısım zor?|I don't understand [the last question/this word].|[Son soruyu/Bu kelimeyi] anlamıyorum.
+What would help you?|Ne işine yarar?|Can you show me [an example/the first step]?|Bana [bir örnek/ilk adımı] gösterebilir misiniz?
+Are you working alone?|Yalnız mı çalışıyorsun?|Can I work with [a friend/my group]?|[Bir arkadaşımla/Grubumla] çalışabilir miyim?
+Is the deadline clear?|Teslim tarihi açık mı?|Is it due [tomorrow/next week]?|[Yarın mı/Gelecek hafta mı] teslim edilecek?
+
+B|Seyahat|🏕️|Kamp yeri ayırt|Kamp görevlisi
+What kind of spot are you after?|Nasıl bir yer arıyorsunuz?|We'd prefer a spot [in the shade/by the river].|[Gölgede/Nehir kenarında] bir yer tercih ederiz.
+How long will you stay?|Ne kadar kalacaksınız?|We're planning to stay for [two nights/the weekend].|[İki gece/Hafta sonu boyunca] kalmayı planlıyoruz.
+What facilities matter to you?|Hangi olanaklar sizin için önemli?|Is there access to [drinking water/electricity]?|[İçme suyuna/Elektriğe] erişim var mı?
+Will you be cooking?|Yemek yapacak mısınız?|Are we allowed to [light a fire/use a stove]?|[Ateş yakmamıza/Ocak kullanmamıza] izin var mı?
+Shall I reserve it?|Ayırayım mı?|Could you hold it until [noon/this evening]?|[Öğlene/Bu akşama] kadar ayırabilir misiniz?
+
+B|Günlük işler|📶|İnternet sorununu anlat|Destek görevlisi
+What's going wrong?|Nasıl bir sorun var?|My connection keeps [dropping/slowing down].|Bağlantım sürekli [kopuyor/yavaşlıyor].
+When did it start?|Ne zaman başladı?|It's been happening since [last night/Tuesday].|[Dün geceden/Salıdan] beri oluyor.
+What have you tried?|Ne denediniz?|I've already [checked the cables/restarted the router].|[Kabloları kontrol ettim/Modemi yeniden başlattım] bile.
+Does it affect every device?|Her cihaz etkileniyor mu?|It only happens on [my phone/my laptop].|Sadece [telefonumda/dizüstü bilgisayarımda] oluyor.
+Can we call you back?|Sizi tekrar arayabilir miyiz?|I'd rather [stay on the line/get an email].|[Hatta kalmayı/E-posta almayı] tercih ederim.
+
+B|Sosyal hayat|🎸|Bir hobiye başla|Kurs eğitmeni
+What brings you here?|Sizi buraya getiren ne?|I've always wanted to [play guitar/write songs].|Hep [gitar çalmak/şarkı yazmak] istemişimdir.
+Have you taken lessons before?|Daha önce ders aldınız mı?|I taught myself [a few songs/the basics].|[Birkaç şarkıyı/Temel bilgileri] kendi başıma öğrendim.
+What are you hoping to improve?|Neyi geliştirmeyi umuyorsunuz?|I'd like to get better at [reading music/keeping time].|[Nota okumada/Ritim tutmada] gelişmek istiyorum.
+Which class suits you?|Hangi ders size uygun?|I'd be interested in [a group class/private lessons].|[Bir grup dersiyle/Özel derslerle] ilgileniyorum.
+Are you ready to sign up?|Kaydolmaya hazır mısınız?|Could I [try a lesson/watch a class] first?|Önce [bir ders deneyebilir/bir dersi izleyebilir] miyim?
+
+B|Okul ve iş|💻|Görüntülü görüşme|Ekip arkadaşın
+Can you hear me clearly?|Beni net duyabiliyor musun?|Your voice sounds [faint/a bit strange].|Sesin [çok az/biraz garip] geliyor.
+What should I change?|Neyi değiştireyim?|Try [moving closer/checking your microphone].|[Yaklaşmayı/Mikrofonunu kontrol etmeyi] dene.
+Can you see my screen?|Ekranımı görebiliyor musun?|I can only see [your notes/a blank screen].|Sadece [notlarını/boş bir ekran] görebiliyorum.
+Is that any better?|Şimdi daha iyi mi?|That's better, but could you [zoom in/scroll down]?|Daha iyi ama [yakınlaştırabilir/aşağı kaydırabilir] misin?
+What did you miss?|Neyi kaçırdın?|Could you go over [the figures/the last slide] again?|[Rakamların/Son slaydın] üzerinden tekrar geçebilir misin?
+
+C|Sosyal hayat|🏡|Komşuyla uzlaş|Komşun
+Is something bothering you?|Seni rahatsız eden bir şey mi var?|I was wondering if we could discuss [the noise/the parking situation].|[Gürültüyü/Park sorununu] konuşabilir miyiz diye düşünüyordum.
+How has that affected you?|Bu seni nasıl etkiledi?|It's made it rather difficult to [get some rest/work from home].|[Biraz dinlenmeyi/Evden çalışmayı] oldukça zorlaştırdı.
+Why didn't you mention it earlier?|Neden daha önce söylemedin?|I was reluctant to [cause tension/jump to conclusions].|[Gerginlik yaratmak/Hemen sonuca varmak] istemedim.
+What would you suggest?|Ne önerirsin?|Would you be open to [setting some ground rules/trying a different arrangement]?|[Bazı temel kurallar koymaya/Farklı bir düzen denemeye] açık olur musun?
+How can we tell if it works?|İşe yaradığını nasıl anlayabiliriz?|Let's see how it goes and [check in next week/adjust as needed].|Nasıl gittiğine bakalım ve [haftaya tekrar konuşalım/gerekirse ayarlama yapalım].
+
+C|Okul ve iş|🎓|Bir fikri savun|Proje danışmanı
+Why pursue this approach?|Neden bu yaklaşımı izleyelim?|What appeals to me is [its simplicity/the potential impact].|Beni cezbeden şey [basitliği/olası etkisi].
+What about the risks?|Peki ya riskler?|I wouldn't rule out [delays/additional costs].|[Gecikmeleri/Ek maliyetleri] ihtimal dışında tutmam.
+How reliable is your evidence?|Kanıtın ne kadar güvenilir?|The findings should be treated with [some caution/a degree of skepticism].|Bulgulara [biraz ihtiyatla/belli bir şüpheyle] yaklaşılmalı.
+How would you test it?|Nasıl test ederdin?|I'd start by [running a small trial/gathering independent feedback].|[Küçük bir deneme yaparak/Bağımsız görüş toplayarak] başlardım.
+What if the results are mixed?|Sonuçlar tutarsız çıkarsa ne olur?|In that case, I'd reconsider [the scope/our initial assumptions].|Bu durumda [kapsamı/ilk varsayımlarımızı] yeniden düşünürdüm.

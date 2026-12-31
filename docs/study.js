@@ -85,6 +85,7 @@ const Study=(()=>{
      ${btn('room','Odaya katıl →','go')}<button id="createRoom">Yeni oda kur</button></article>
    </div>
    <button data-act="conversation" class="chatLink">${art(12)}<span><b>Günlük konuşma</b>${scenes.length} durum · ${scenes.length*10} örnek yanıt · Rol yap</span><strong>→</strong></button>
+   ${Practice.links}
    ${review().length?`<div class="reminder">Sınıftan kaydettiklerin · ${review().length} ${btn('class','Şimdi çalış →')}</div>`:''}
    ${db.draft?`<div class="reminder">${title(db.draft.kind)} · ${db.draft.index+1}/${db.draft.queue.length} ${btn('resume','Devam et →')}</div>`:''}
    <div class="sectionHead mid"><h2>Pratik alanı</h2>${btn('retry','↻ Yanlışlarım · '+pending,'retry')}</div>
@@ -132,14 +133,16 @@ const Study=(()=>{
        <p class="fine">İlk analiz için yaklaşık 136 MB indirilir. Wi-Fi önerilir.</p>
 `
  }
+ const lab=Practice.create({mount,voiceTools,setTarget:value=>{q=value},stopAll})
  const conversation=createConversation({mount,stopAll,setTarget:value=>{q=value},voiceTools})
  function pageTo(next){
-   stopAll();page=next
+   lab.close();stopAll();page=next
    const room=next==='room'
    document.body.classList.toggle('inRoom',room)
    app.hidden=!room;root.hidden=room
    document.querySelectorAll('#learnnav button').forEach(b=>b.setAttribute('aria-current',b.dataset.act===page?'page':'false'))
    if(room){window.scrollTo(0,0);return}
+   if(next==='ai'||next==='mentor')return lab.open(next,db.band)
    if(next==='conversation')return conversation.home()
    if(next==='quiz')return question()
    mount(next==='book'?notebook():next==='stats'?stats():home())
@@ -364,7 +367,7 @@ const Study=(()=>{
      return
    }
    if(!act)return
-   if(['home','book','stats','room','conversation'].includes(act))return pageTo(act)
+   if(['home','book','stats','room','conversation','ai','mentor'].includes(act))return pageTo(act)
    if(act==='filter'){filter=!filter;pageTo('book')}
    else if(act==='transcript')$('textHelp').hidden=!$('textHelp').hidden
    else if(act==='wordAudio')speakEnglish(get(q.ref).row[0])
