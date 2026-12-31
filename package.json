@@ -1,0 +1,22 @@
+{
+  "name": "ismailingilizce",
+  "version": "1.0.0",
+  "description": "İngilizce Çalışma • Luma Arcade",
+  "scripts": {
+    "test": "node smoke.cjs",
+    "build": "sh build.sh"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "dependencies": {
+    "an-array-of-english-words": "2.0.0",
+    "peerjs": "1.5.5",
+    "pyodide": "0.29.3",
+    "qrcode-generator": "2.0.4"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.0"
+  }
+}
