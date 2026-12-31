@@ -84,6 +84,7 @@ const Study=(()=>{
      <p>15 oyun · QR veya oda koduyla katıl</p>
      ${btn('room','Odaya katıl →','go')}<button id="createRoom">Yeni oda kur</button></article>
    </div>
+   <button data-act="conversation" class="chatLink">${art(12)}<span><b>Günlük konuşma</b>${scenes.length} durum · ${scenes.length*10} örnek yanıt · Rol yap</span><strong>→</strong></button>
    ${review().length?`<div class="reminder">Sınıftan kaydettiklerin · ${review().length} ${btn('class','Şimdi çalış →')}</div>`:''}
    ${db.draft?`<div class="reminder">${title(db.draft.kind)} · ${db.draft.index+1}/${db.draft.queue.length} ${btn('resume','Devam et →')}</div>`:''}
    <div class="sectionHead mid"><h2>Pratik alanı</h2>${btn('retry','↻ Yanlışlarım · '+pending,'retry')}</div>
@@ -121,6 +122,17 @@ const Study=(()=>{
      return `<button data-act="${k}">${name} · ${n?ok+' / '+n+' doğru':'Başla →'}${meter(ok,n||1)}</button>`
    }).join('')}</div><p>Telaffuz tahminleri soru doğruluğuna dahil edilmez. Kayıtlar bu tarayıcıya özeldir.</p>`
  }
+ function voiceTools(){
+   return `       <hr><div id="drill" hidden></div>
+       <div id="feedback" aria-live="polite"></div>
+       <div class="rowBtn">${btn('record','● Söyle ve puanla')}</div>
+       <div id="recording" role="status"></div>
+       <p class="fine">Kaydı bitirince durdur. En fazla 20 saniye kaydedilir. Sesin bu cihazda incelenir ve sorudan çıkınca silinir.</p>
+       <label class="fine"><input id="autoScore" type="checkbox" checked> Otomatik puanlama</label>
+       <p class="fine">İlk analiz için yaklaşık 136 MB indirilir. Wi-Fi önerilir.</p>
+`
+ }
+ const conversation=createConversation({mount,stopAll,setTarget:value=>{q=value},voiceTools})
  function pageTo(next){
    stopAll();page=next
    const room=next==='room'
@@ -128,6 +140,7 @@ const Study=(()=>{
    app.hidden=!room;root.hidden=room
    document.querySelectorAll('#learnnav button').forEach(b=>b.setAttribute('aria-current',b.dataset.act===page?'page':'false'))
    if(room){window.scrollTo(0,0);return}
+   if(next==='conversation')return conversation.home()
    if(next==='quiz')return question()
    mount(next==='book'?notebook():next==='stats'?stats():home())
    if(next==='book'){$('lookup').value=search;entries()}
@@ -189,13 +202,7 @@ const Study=(()=>{
        item.ask='Cümleyi dinle, sesli oku ve puanını gör.'
        item.scores=[]
        item.body=`<h2 lang="en">${esc(en)}</h2><p>${esc(w)} · ${esc(tr)}</p><div class="rowBtn">${listenBtns()}</div>
-       <hr><div id="drill" hidden></div>
-       <div id="feedback" aria-live="polite"></div>
-       <div class="rowBtn">${btn('record','● Söyle ve puanla')}</div>
-       <div id="recording" role="status"></div>
-       <p class="fine">Kaydı bitirince durdur. En fazla 20 saniye kaydedilir. Sesin bu cihazda incelenir ve sorudan çıkınca silinir.</p>
-       <label class="fine"><input id="autoScore" type="checkbox" checked> Otomatik puanlama</label>
-       <p class="fine">İlk analiz için yaklaşık 136 MB indirilir. Wi-Fi önerilir.</p>
+       ${voiceTools()}
        ${btn('next','Sonraki cümle →','go')}`
      }
    }else{
@@ -329,6 +336,7 @@ const Study=(()=>{
  function handle(e){
    const b=e.target.closest('button')
    if(!b||b.disabled||busy)return
+   if(b.dataset.chat)return conversation.click(b)
    const {act,keep,say,example,choice,goal,place,remove}=b.dataset
    if(keep){
      db.stars=checked(keep)?db.stars.filter(id=>id!==keep):[...db.stars,keep]
@@ -356,7 +364,7 @@ const Study=(()=>{
      return
    }
    if(!act)return
-   if(['home','book','stats','room'].includes(act))return pageTo(act)
+   if(['home','book','stats','room','conversation'].includes(act))return pageTo(act)
    if(act==='filter'){filter=!filter;pageTo('book')}
    else if(act==='transcript')$('textHelp').hidden=!$('textHelp').hidden
    else if(act==='wordAudio')speakEnglish(get(q.ref).row[0])

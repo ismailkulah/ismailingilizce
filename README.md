@@ -36,3 +36,11 @@ Modelin algıladığı İngilizce sesler, sözlükteki olası Amerikan İngilizc
 [HuBERT İngilizce fonem modeli](https://huggingface.co/ron-jo/hubert-base-phoneme-en-onnx) (Apache 2.0), [CMUdict](https://github.com/cmusphinx/cmudict) ve [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) kullanılır.
 
 Otomatik kontrol için aynı klasöre 16 kHz mono WAV biçiminde correct.wav (My sister plays the guitar), wrong.wav (My brother plays the guitar) ve single.wav (sister) test seslerini koy. `AUDIO_DIR=/test/klasörü node voice-test.cjs` komutu bu dosyaları geçici tarayıcı oturumunda kullanır. Kayıtları depoya ekleme.
+
+## Günlük konuşma
+
+**Konuşma** sekmesinde günlük durumu seç. **Öğren** modunda kalıbı incele ve **Başka örnek** ile renkli bölümü değiştir. **Rol yap** modunda Türkçe amaca bakarak yanıtını söyle, sonra örneği aç. Mikrofon isteğe bağlıdır. Otomatik puanlama yalnızca seçilen örneğin seslerini karşılaştırır. Serbest cevabın anlamına puan vermez.
+
+Yıldızladığın ifadeler, yardım istediğin örnekler ve son çalışmanın konumu bu tarayıcıda tutulur. Seviye filtresi bu bölüm için bağımsızdır. [Konuşma koçu promptu](KONUSMA-PROMPTU.md) yeni durumlar hazırlamak için kullanılabilir. Senaryolar önceden yazılmıştır ve bir sohbet servisine gönderilmez.
+
+İçerik kaynağı scenes.txt ve tips.txt dosyalarıdır. Her durum için beş satır ve iki alternatif bulunur. İngilizce ve Türkçe satırlarda değişken bölümleri aynı sırayla köşeli parantez içine yaz. Derleme sırasında alternatiflerin telaffuz sözlüğünde karşılığı kontrol edilir.

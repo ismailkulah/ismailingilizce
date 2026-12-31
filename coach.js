@@ -21,7 +21,7 @@ const Coach=(()=>{
      if(job!==current)return
      const audio=decoded.getChannelData(0).slice()
      if(!worker){
-       worker=new Worker('./voice-worker.js')
+       worker=new Worker('./voice-worker.js?v=talk1')
        worker.onerror=fail
        worker.onmessage=({data})=>{
          if(!job)return

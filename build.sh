@@ -11,6 +11,8 @@ cp node_modules/an-array-of-english-words/index.json docs/words.json
 cp node_modules/an-array-of-english-words/license docs/vendor/words-license.txt
 touch docs/.nojekyll
 
+python3 conversations.py
+cp scenes.js conversation.js conversation.css KONUSMA-PROMPTU.md docs/
 node phones.mjs
 cp phones.json coach.js phonemes.js voice-worker.js docs/
 cp node_modules/onnxruntime-web/dist/ort.wasm.min.js node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.mjs node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.wasm docs/vendor/

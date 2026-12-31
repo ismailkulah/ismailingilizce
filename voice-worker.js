@@ -33,7 +33,7 @@ async function model(){
  if(sha!==digest){await store?.delete(modelURL);throw Error('download')}
  if(!saved&&store)try{await store.put(modelURL,new Response(bytes))}catch{}
  tell('Ses modeli hazırlanıyor…')
- dict=await (await fetch('./phones.json')).json()
+ dict=await (await fetch('./phones.json?v=talk1')).json()
  session=await ort.InferenceSession.create(bytes,{executionProviders:['wasm'],graphOptimizationLevel:'all'})
 }
 function trim(data){

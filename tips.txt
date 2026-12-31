@@ -1,0 +1,36 @@
+Can I have …, please?|Siparişte boşluğa istediğin şeyi koy. “Please” eklemek isteği yumuşatır.
+I'm from …|Nereli olduğunu söyler. Şu an yaşadığın yer için “I live in …” kullan.
+Could you …?|Birinden yardım isterken ardından fiilin yalın hâlini getir. “Could you repeat that?” diyebilirsin.
+How do I get to …?|Bir yere nasıl gidileceğini sorar. Adres sormak için sonuna yerin adını ekle.
+I'm looking for …|Mağazada aradığın ürünü söyle. Tekil bir ürünse “a shirt” gibi önüne a veya an getir.
+I'd like …|Sipariş verirken “I would like” ifadesinin kısa hâlidir. “I like” ise genel bir beğeniyi anlatır.
+Can I pay …?|Kart için “by card”, nakit için “in cash” kullan. İki kalıpta edat değişir.
+I have a reservation under …|Rezervasyonun yapıldığı soyadı “under” kelimesinden sonra söyle.
+Could I have …?|Birinden bir şey isterken bu kalıbı kullan. “Aisle” sözcüğündeki s okunmaz.
+How about …?|Öneride bulunurken isim veya -ing ile biten fiil getir. “How about meeting at six?”
+How much is …?|Tek ürünün fiyatını sorar. Birkaç ürün için “How much are these?” diyebilirsin.
+I'll call you back …|Geri arama sözü verirken sonuna zamanı ekle. “I'll” ifadesi “I will” demektir.
+I'd like to make an appointment.|Randevu almak için “make an appointment” de. Gün belirtmek için sonuna “for Monday” ekle.
+Is it okay if I …?|İzin isterken ardından geniş zamanda bir fiil kullan. “Is it okay if I open the window?”
+We're out of …|Evde bir şeyin kalmadığını söyler. Kafede de “We're out of milk” duyabilirsin.
+I'm on my way to …|Yolda olduğunu anlatır. Eve giderken “to” düşer ve “I'm on my way home” olur.
+Does this bus go to …?|Otobüsün gittiği yeri sor. “Does” sonrası fiil “go” olarak kalır.
+I've lost …|Bir şeyi kaybettiğini ve hâlâ bulamadığını anlatır. Ardından kayıp eşyayı söyle.
+Can I have … on the side?|Sos veya garnitürü yemeğin yanında ayrı istemek için “on the side” kullan.
+She's really into …|Birinin bir şeye çok meraklı olduğunu anlatır. Kendin için “I'm really into …” de.
+Just a little off, please.|Saçından çok az kesilmesini istediğinde kullan. Buradaki “off” kesilen miktarı anlatır.
+Thanks for …|Teşekkür nedenini isimle veya -ing ile söyle. “Thanks for coming” gibi.
+Does it cause …?|Bir ürünün etkisini sorarken kullan. “Does” sonrası “cause” yalın kalır.
+Could you show me …?|Bir yer veya bir işin nasıl yapıldığını sorabilirsin. “Could you show me how to print this?”
+I'm afraid …|Bir sorunu kibarca haber verir. Bu bağlamda “maalesef” anlamındadır.
+It was supposed to …|Planlanan ama gerçekleşmeyen bir beklentiyi anlatır. Sonuna yalın fiil ekle.
+Could we move it to …?|Planın saatini veya gününü değiştirmeyi teklif et. Yeni zamanı “to”dan sonra söyle.
+I'd prefer …|Bir seçenek yerine diğerini istediğinde kullan. “If possible” eklemek isteği yumuşatır.
+I'd love to, but …|Daveti nazikçe geri çevir. “But” sonrasında gelememe nedenini ver.
+Could you tell me …?|Dolaylı soruda düz cümle sırası kullan. “Could you tell me where the train stops?”
+Would you mind …?|Kibarca rica ederken ardından fiil-ing gelir. “Would you mind checking?” gibi.
+Could you arrange for … to …?|Birinin bir iş yapmasını ayarlatırken önce kişiyi, sonra yapılacak işi belirt.
+I see your point, but …|İtiraz etmeden önce karşındakinin görüşünü anladığını göster. Ardından çekinceni açıkla.
+I'm sorry it came across as …|Niyetinden farklı algılanan bir sözü açıklarken nasıl duyulduğunu kabul et.
+Am I right in thinking …?|Varsayımını karşı tarafa teyit ettirmek için ardından tam bir cümle getir.
+Would it help if I …?|Önerini nazikçe sınamak için “if I” sonrasında geçmiş zaman kullan. Öneri gelecekle ilgili olabilir.

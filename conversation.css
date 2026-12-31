@@ -1,0 +1,49 @@
+.chatLink{display:flex;align-items:center;gap:15px;text-align:left;background:#c1f1db;padding:13px 22px;border-radius:20px;width:100%;margin-top:24px}
+.chatLink .art{width:57px}
+.chatLink b{display:block;font-size:21px;letter-spacing:-.6px}
+.chatLink span{font-weight:500;line-height:1.4}
+.chatLink strong{margin-left:auto;font-size:25px}
+.talkHero{background:#c2f2df;border:var(--line);box-shadow:4px 5px var(--ink);border-radius:24px;padding:28px 35px;margin:24px 0;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.talkArt{display:flex;flex-shrink:0}.talkArt .art{width:115px}.talkArt .art+svg{margin:-30px 0 0 -13px}
+.talkHero p{color:var(--ink);margin-bottom:18px}
+.talkTabs,.talkFilters{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.talkTabs .active{background:var(--ink);color:white}
+.talkFilters input{min-width:0;text-align:left;font-size:16px;flex:1}
+.talkFilters select{padding:9px 12px;font:inherit;font-weight:bold;background:white;border:var(--line);border-radius:12px;color:inherit}
+#catalog{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.scene{text-align:left;padding:18px;border-radius:19px;overflow-wrap:anywhere}
+.scene div{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.scene small{background:#ffeaad;color:var(--ink);letter-spacing:.3px;border-radius:50px;padding:5px 10px;margin:0}
+.bandB small{background:#b4e7ff}.bandC small{background:#d8caff}
+.scene span{font-size:32px}.scene b{font-size:19px}.scene p{font-size:14px;font-weight:500;margin:4px 0}
+.chat .sectionHead button,.chat .rowBtn button{padding:9px 13px;font-size:15px;min-height:41px}
+.chat .partner,.answerBubble{padding:16px 19px;border-radius:20px;text-align:left;margin:14px 0;border:2px solid}
+.chat .partner{background:#f0eaff;border-bottom-left-radius:2px;margin-right:8%}
+.answerBubble{background:#ddfaef;border-bottom-right-radius:2px;margin-left:8%}
+.chat h2{font-size:25px;margin:14px 0;line-height:1.4}
+.chat mark{background:#ffdf83;color:inherit;padding:1px 3px;border-radius:6px}
+.chat summary{cursor:pointer;font-size:15px;font-weight:650;padding:6px 0}
+.chat details p,.chat .partner p,.answerBubble p{font-size:16px;margin:6px 0;color:#373447}
+.answerBubble .go{margin-top:12px}
+.practiceVoice{padding:10px;background:#f6f2ff;border-radius:17px}
+.chat .rate button{flex:1;min-height:50px}
+@media(max-width:960px){#catalog{grid-template-columns:repeat(3,1fr)}.talkArt .art{width:75px}}
+@media(max-width:720px){
+#learnnav button{padding:7px 6px;font-size:13px}
+.chatLink{padding:14px 12px;gap:9px;font-size:13px;margin-top:18px}.chatLink b{font-size:18px}.chatLink .art{width:43px}
+#catalog{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.scene{padding:12px 10px}.scene span{font-size:26px}.scene b{font-size:16px}.scene p,.scene small{font-size:12px}
+.talkHero{padding:17px;margin:15px 0}.talkHero h2{font-size:23px}.talkHero .sun{padding:12px 15px;font-size:16px}.talkArt{display:none}
+.talkTabs{display:grid;grid-template-columns:1fr 1fr}.talkTabs button{font-size:14px;min-height:39px;padding:9px}
+.talkFilters input{flex-basis:100%}.talkFilters select{min-width:0;flex:1;padding:10px 5px;font-size:14px}
+.chat .partner,.answerBubble{padding:12px;margin:12px 0}.chat h2{font-size:21px}
+.chat .sectionHead button,.chat .rowBtn button{font-size:14px;padding:8px}
+.chat .track{margin:12px 0}.chat small{margin:8px 0}.chat .sectionHead{gap:7px}
+}
+@media(max-width:355px){#learnnav button{font-size:12px;padding:7px 3px}.chat .sectionHead button{font-size:12px}.scene small{padding:4px}}
+.chat .pattern{background:#fff1bc;border-radius:16px;text-align:left;padding:9px 15px}
+.chat .pattern p{font-size:15px;line-height:1.45}
+#learnnav button{transition:background-color .15s,color .15s,transform .15s}
+@media(max-width:800px){#learnnav{flex-wrap:wrap}#learnnav button{padding-inline:4px}}
+@media(max-width:370px){#learnnav button{padding-inline:3px;font-size:12px}}
+@media(min-width:801px) and (max-width:980px){#learnnav button{padding-inline:6px;font-size:14px}.brand{font-size:23px}}

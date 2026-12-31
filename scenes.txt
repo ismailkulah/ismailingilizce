@@ -1,0 +1,251 @@
+A|Yeme içme|☕|Kafede sipariş|Barista
+What can I get you?|Ne alırsınız?|Can I have [a coffee/a tea], please?|Bir [kahve/çay] alabilir miyim?
+What size would you like?|Hangi boy olsun?|I'll have [a small one/a large one].|[Küçük/Büyük] boy alayım.
+Would you like anything in it?|İçine bir şey ister misiniz?|Just [a little milk/some sugar], please.|Sadece [biraz süt/biraz şeker] lütfen.
+Anything else?|Başka bir şey?|Could I also get [a cookie/a sandwich]?|Bir de [kurabiye/sandviç] alabilir miyim?
+Is that for here or to go?|Burada mı, paket mi?|[For here/To go], please.|[Burada/Paket] lütfen.
+
+A|Sosyal hayat|👋|İlk tanışma|Yeni arkadaş
+Hi, I'm Sam. What's your name?|Merhaba, ben Sam. Adın ne?|I'm [Alex/Mia]. Nice to meet you.|Ben [Alex/Mia]. Tanıştığımıza memnun oldum.
+Where are you from?|Nerelisin?|I'm from [Turkey/Canada].|[Türkiye'den/Kanada'dan] geliyorum.
+Do you live nearby?|Yakında mı oturuyorsun?|I live near [the park/the station].|[Parkın/İstasyonun] yakınında oturuyorum.
+What do you do?|Ne iş yapıyorsun?|I'm a [student/teacher].|[Öğrenciyim/Öğretmenim].
+What do you do for fun?|Boş zamanlarında neler yaparsın?|I like [reading/playing tennis].|[Kitap okumayı/Tenis oynamayı] severim.
+
+A|Okul ve iş|✋|Anlamadığında yardım iste|Öğretmen
+Is everything clear?|Her şey açık mı?|Sorry, I didn't understand [the question/the last part].|Pardon, [soruyu/son kısmı] anlamadım.
+Shall I say it again?|Tekrar söyleyeyim mi?|Could you speak [a bit more slowly/a little louder]?|[Biraz daha yavaş/Biraz daha yüksek sesle] konuşabilir misiniz?
+Do you know this word?|Bu kelimeyi biliyor musun?|What does [borrow/lend] mean?|[Borrow/Lend] ne demek?
+Would an example help?|Bir örnek yardımcı olur mu?|Could you [give me an example/write it down]?|[Bir örnek verebilir misiniz/Bunu yazabilir misiniz]?
+How about now?|Şimdi nasıl?|I [get it now/need more time].|[Şimdi anladım/Biraz daha zamana ihtiyacım var].
+
+A|Ulaşım|🗺️|Yol sor|Yoldan geçen biri
+Do you need help?|Yardıma ihtiyacınız var mı?|How do I get to [the museum/the library]?|[Müzeye/Kütüphaneye] nasıl giderim?
+Go straight past the bank.|Bankayı geçip dümdüz ilerleyin.|Is it [far from here/within walking distance]?|[Buradan uzak mı/Yürüme mesafesinde mi]?
+It's about ten minutes on foot.|Yürüyerek yaklaşık on dakika.|Do I turn [left/right] at the lights?|Işıklardan [sola/sağa] mı dönüyorum?
+Follow the signs after the lights.|Işıklardan sonra tabelaları takip edin.|Could you show me [on the map/on my phone]?|[Haritada/Telefonumda] gösterebilir misiniz?
+It's right here.|Tam burada.|Thanks [for your help/a lot].|[Yardımınız için teşekkürler/Çok teşekkürler].
+
+A|Alışveriş|👕|Kıyafet dene|Mağaza görevlisi
+Can I help you?|Yardımcı olabilir miyim?|I'm looking for [a shirt/a jacket].|Bir [gömlek/ceket] arıyorum.
+What size are you?|Bedeniniz nedir?|I usually wear [a medium/a large].|Genelde [orta/büyük] beden giyerim.
+How about this one?|Buna ne dersiniz?|Can I try [this one/that one] on?|[Bunu/Şunu] deneyebilir miyim?
+How does it fit?|Üzerinize nasıl oldu?|It's a little [tight/loose].|Biraz [dar/bol].
+Here's another size.|Bir de bu bedeni deneyin.|[I'll take it/I'll think about it], thanks.|[Bunu alıyorum/Biraz düşüneyim], teşekkürler.
+
+A|Yeme içme|🍝|Restoranda yemek|Garson
+A table for how many?|Kaç kişilik masa?|A table for [two/four], please.|[İki/Dört] kişilik bir masa lütfen.
+Are you ready to order?|Sipariş vermeye hazır mısınız?|I'd like [the soup/the pasta], please.|[Çorba/Makarna] istiyorum lütfen.
+Any changes to that?|Herhangi bir değişiklik ister misiniz?|Can I get it without [onions/cheese]?|[Soğansız/Peynirsiz] alabilir miyim?
+What would you like to drink?|Ne içersiniz?|Just [water/tea] for me, thanks.|Ben sadece [su/çay] alayım, teşekkürler.
+Would you like dessert?|Tatlı ister misiniz?|No, thanks. Could we have [the bill/the check]?|Hayır, teşekkürler. [Hesabı/Adisyonu] alabilir miyiz?
+
+A|Ulaşım|🚕|Taksiye bin|Şoför
+Where to?|Nereye gidiyoruz?|Please take me to [the airport/the train station].|Lütfen beni [havalimanına/tren istasyonuna] götürün.
+Which route do you prefer?|Hangi yolu tercih edersiniz?|Let's take [the fastest route/the main road].|[En hızlı yoldan/Ana yoldan] gidelim.
+There's a bit of traffic.|Biraz trafik var.|How long will it take [to get there/to reach the bridge]?|[Oraya varmak/Köprüye ulaşmak] ne kadar sürer?
+About twenty minutes.|Yaklaşık yirmi dakika.|Can I pay [by card/in cash]?|[Kartla/Nakit] ödeyebilir miyim?
+Where should I stop?|Nerede durayım?|You can drop me off [here/by the entrance].|Beni [burada/girişte] bırakabilirsiniz.
+
+A|Seyahat|🏨|Otele giriş|Resepsiyonist
+Welcome. Do you have a reservation?|Hoş geldiniz. Rezervasyonunuz var mı?|I have a reservation under [Smith/Brown].|[Smith/Brown] adına rezervasyonum var.
+How long are you staying?|Ne kadar kalacaksınız?|I'm staying for [two nights/a week].|[İki gece/Bir hafta] kalacağım.
+May I see your ID?|Kimliğinizi görebilir miyim?|Here's my [passport/ID].|İşte [pasaportum/kimliğim].
+Your room is on the third floor.|Odanız üçüncü katta.|Where is [the elevator/the breakfast room]?|[Asansör/Kahvaltı salonu] nerede?
+Just around the corner. Any questions?|Köşeyi dönünce. Başka sorunuz var mı?|What time is [breakfast/checkout]?|[Kahvaltı/Çıkış] saat kaçta?
+
+A|Seyahat|✈️|Havalimanında|Yer görevlisi
+Where are you flying today?|Bugün nereye uçuyorsunuz?|I'm flying to [London/Boston].|[Londra'ya/Boston'a] uçuyorum.
+Are you checking any bags?|Bagaj verecek misiniz?|I have [one suitcase/two bags] to check.|[Bir valiz/İki çanta] vereceğim.
+Do you have a seat preference?|Koltuk tercihiniz var mı?|Could I have [a window seat/an aisle seat]?|[Cam kenarında/Koridor tarafında] bir koltuk alabilir miyim?
+Here's your boarding pass.|İşte biniş kartınız.|Where can I find [my gate/security]?|[Kapımı/Güvenlik kontrolünü] nerede bulabilirim?
+Follow the signs upstairs.|Üst kattaki tabelaları takip edin.|When does [boarding start/the gate close]?|[Uçağa biniş ne zaman başlar/Kapı ne zaman kapanır]?
+
+A|Sosyal hayat|📅|Buluşma ayarla|Arkadaşın
+Are you free this weekend?|Bu hafta sonu boş musun?|I'm free [on Saturday/on Sunday].|[Cumartesi/Pazar] günü boşum.
+What shall we do?|Ne yapalım?|How about [going for a walk/getting coffee]?|[Yürüyüşe çıkmaya/Kahve içmeye] ne dersin?
+Where should we meet?|Nerede buluşalım?|Let's meet [outside the cinema/at the park].|[Sinemanın önünde/Parkta] buluşalım.
+Is two okay?|Saat iki uygun mu?|Can we make it [three/a little later]?|[Üçte/Biraz daha geç] buluşabilir miyiz?
+Sure, see you then!|Tabii, görüşürüz!|[Sounds good/Great], see you then!|[Bana uyar/Harika], o zaman görüşürüz!
+
+A|Alışveriş|🛒|Markette|Kasiyer
+Did you find everything?|Her şeyi buldunuz mu?|Where can I find [bread/rice]?|[Ekmeği/Pirinci] nerede bulabilirim?
+In the next aisle.|Yan reyonda.|How much is [this/that]?|[Bu/Şu] ne kadar?
+It's three dollars. Anything else?|Üç dolar. Başka bir şey?|That's [all for today/everything], thanks.|[Bugünlük bu kadar/Hepsi bu], teşekkürler.
+Do you need a bag?|Poşet ister misiniz?|[Yes, just one/No, I have one], thanks.|[Evet, sadece bir tane/Hayır, bende var], teşekkürler.
+Would you like your receipt?|Fişinizi ister misiniz?|[Yes, please/No, thank you].|[Evet, lütfen/Hayır, teşekkürler].
+
+A|Günlük işler|📞|Telefonda konuş|Arayan kişi
+Hello, can you hear me?|Merhaba, beni duyabiliyor musun?|I can hear you [now/just fine].|Seni [şimdi/gayet iyi] duyabiliyorum.
+Is this a good time?|Müsait misin?|I have [a minute/a few minutes].|[Bir dakikam/Birkaç dakikam] var.
+I'm calling about tomorrow.|Yarınla ilgili arıyorum.|Is this about [the meeting/the trip]?|Bu [toplantıyla/geziyle] mi ilgili?
+Yes, the time has changed.|Evet, saati değişti.|Could you send me [the new time/the details]?|Bana [yeni saati/ayrıntıları] gönderebilir misin?
+Sure. Talk to you later.|Tabii. Sonra konuşuruz.|I'll call you back [tonight/after lunch].|Seni [bu akşam/öğle yemeğinden sonra] geri ararım.
+
+A|Sağlık|🩺|Randevu al|Klinik görevlisi
+How can I help you?|Nasıl yardımcı olabilirim?|I'd like to make an appointment [for today/for tomorrow].|[Bugün/Yarın] için randevu almak istiyorum.
+What's the problem?|Şikâyetiniz nedir?|I have [a headache/a sore throat].|[Başım/Boğazım] ağrıyor.
+How long have you felt like this?|Ne zamandır böyle hissediyorsunuz?|Since [yesterday/this morning].|[Dünden/Bu sabahtan] beri.
+We have a few times available.|Birkaç boş saatimiz var.|Do you have anything [in the morning/after four]?|[Sabah/Dörtten sonra] boş saatiniz var mı?
+Yes, we can fit you in.|Evet, size yer ayırabiliriz.|What should I bring [with me/to the appointment]?|[Yanımda/Randevuya gelirken] ne getirmeliyim?
+
+A|Okul ve iş|🎒|Sınıfa katıl|Sınıf arkadaşın
+Are you new here?|Burada yeni misin?|Yes, it's my first [day/week].|Evet, ilk [günüm/haftam].
+Do you have a seat?|Oturacak yerin var mı?|Is it okay if I sit [here/next to you]?|[Buraya/Yanına] otursam olur mu?
+Sure. We're doing an exercise.|Tabii. Alıştırma yapıyoruz.|[What page are we on/Which page should I turn to]?|[Hangi sayfadayız/Hangi sayfayı açmalıyım]?
+Page ten. Do you have a pen?|Sayfa on. Kalemin var mı?|Can I borrow [a pen/a pencil]?|Bir [tükenmez kalem/kurşun kalem] ödünç alabilir miyim?
+Here you go. Want to work together?|Buyur. Birlikte çalışalım mı?|Sure, let's [work together/give it a try].|Tabii, [birlikte çalışalım/deneyelim].
+
+A|Günlük işler|🏠|Evde iş bölümü|Ev arkadaşın
+The kitchen is a mess.|Mutfak çok dağınık.|Let's [clean up/do the dishes].|[Ortalığı toplayalım/Bulaşıkları yıkayalım].
+Which job do you want?|Hangi işi istersin?|I can [wash the dishes/clean the table].|[Bulaşıkları yıkayabilirim/Masayı temizleyebilirim].
+What should I do?|Ben ne yapayım?|Can you [take out the trash/sweep the floor]?|[Çöpü çıkarabilir/Yeri süpürebilir] misin?
+Do we need anything from the store?|Marketten bir şey lazım mı?|We're out of [milk/soap].|[Sütümüz/Sabunumuz] bitti.
+I'll go now.|Şimdi gidiyorum.|Don't forget [your keys/the shopping list].|[Anahtarlarını/Alışveriş listesini] unutma.
+
+A|Sosyal hayat|🌤️|Kısa sohbet|Komşun
+How's it going?|Nasıl gidiyor?|[Pretty good/Not bad], thanks. How about you?|[Gayet iyi/Fena değil], teşekkürler. Ya sen?
+I'm fine. Lovely day, isn't it?|İyiyim. Hava güzel, değil mi?|It's [nice and warm/a bit windy].|Hava [güzel ve sıcak/biraz rüzgârlı].
+Are you heading out?|Dışarı mı çıkıyorsun?|I'm on my way to [work/the gym].|[İşe/Spor salonuna] gidiyorum.
+Do you usually walk there?|Oraya genelde yürür müsün?|I usually [walk/take the bus].|Genelde [yürürüm/otobüse binerim].
+Well, have a good day!|İyi günler!|[You too/Thanks, you too]!|[Sana da/Teşekkürler, sana da]!
+
+A|Ulaşım|🚌|Otobüste|Otobüs şoförü
+Where are you going?|Nereye gidiyorsunuz?|Does this bus go to [the city center/the beach]?|Bu otobüs [şehir merkezine/plaja] gidiyor mu?
+Yes, it does.|Evet, gidiyor.|How much is [a single ticket/a day pass]?|[Tek binişlik bilet/Günlük kart] ne kadar?
+You can see the prices here.|Fiyatları burada görebilirsiniz.|Can I use [my card/my phone] to pay?|Ödeme için [kartımı/telefonumu] kullanabilir miyim?
+Yes, just tap it here.|Evet, buraya okutun.|How many stops [is it/are left]?|[Kaç durak sürüyor/Kaç durak kaldı]?
+Five more stops.|Beş durak daha.|Please let me know when [we get there/I need to get off].|[Oraya vardığımızda/İnmem gerektiğinde] lütfen haber verin.
+
+A|Seyahat|🧳|Kayıp eşya|Danışma görevlisi
+What's missing?|Neyiniz kayıp?|I've lost my [bag/wallet].|[Çantamı/Cüzdanımı] kaybettim.
+What does it look like?|Nasıl bir şey?|It's [small and black/dark blue].|[Küçük ve siyah/Lacivert].
+Where did you last see it?|En son nerede gördünüz?|I left it [on the train/in the taxi].|[Trende/Takside] bıraktım.
+What was inside?|İçinde ne vardı?|It had my [cards/keys] in it.|İçinde [kartlarım/anahtarlarım] vardı.
+We'll contact you if we find it.|Bulursak size ulaşacağız.|You can [call me/send me an email].|[Beni arayabilirsiniz/Bana e-posta gönderebilirsiniz].
+
+A|Yeme içme|🥪|Paket sipariş ver|Satıcı
+What would you like today?|Bugün ne istersiniz?|I'd like a [chicken/cheese] sandwich.|[Tavuklu/Peynirli] sandviç istiyorum.
+What kind of bread?|Nasıl bir ekmek olsun?|On [white bread/brown bread], please.|[Beyaz ekmek/Esmer ekmek] olsun lütfen.
+Would you like it hot?|Sıcak ister misiniz?|[Yes, please heat it up/No, cold is fine].|[Evet, lütfen ısıtın/Hayır, soğuk olabilir].
+Any sauce?|Sos ister misiniz?|Can I have [the sauce on the side/no sauce]?|[Sosu ayrı alabilir miyim/Sossuz olabilir mi]?
+Is that everything?|Hepsi bu mu?|Could you put it in [a bag/a box]?|Bir [poşete/kutuya] koyabilir misiniz?
+
+A|Alışveriş|🎁|Hediye seç|Satış danışmanı
+Who is the gift for?|Hediye kimin için?|It's for my [sister/best friend].|[Kız kardeşim/En yakın arkadaşım] için.
+What's the occasion?|Ne için alıyorsunuz?|It's [her birthday/a graduation gift].|[Bugün onun doğum günü/Bu bir mezuniyet hediyesi].
+What does she like?|Nelerden hoşlanır?|She's really into [music/art].|[Müziğe/Sanata] çok meraklı.
+How much would you like to spend?|Ne kadar harcamak istersiniz?|Something under [twenty dollars/fifty dollars], please.|[Yirmi/Elli] doların altında bir şey lütfen.
+What do you think of this one?|Bunu nasıl buldunuz?|It's perfect. Can you [wrap it/add a card]?|Harika. [Paketleyebilir/Bir kart ekleyebilir] misiniz?
+
+A|Günlük işler|💇|Kuaförde|Kuaför
+What would you like done?|Nasıl bir işlem istersiniz?|I'd like [a haircut/a quick trim].|[Saçımı kestirmek/Sadece uçlarını aldırmak] istiyorum.
+How short?|Ne kadar kısa olsun?|Just [a little/a couple of inches] off, please.|Sadece [biraz/birkaç santim] kısaltın lütfen.
+What about the sides?|Yanlar nasıl olsun?|Can you leave them [a bit longer/as they are]?|Yanları [biraz uzun/olduğu gibi] bırakabilir misiniz?
+How do you usually wear your hair?|Saçınızı genelde nasıl kullanırsınız?|I usually [wear it down/tie it back].|Genelde [açık bırakırım/arkadan toplarım].
+How does that look?|Nasıl görünüyor?|That looks [great/just right], thanks.|[Harika oldu/Tam istediğim gibi], teşekkürler.
+
+A|Sosyal hayat|🎂|Davet ve teşekkür|Ev sahibi
+Would you like to come over on Friday?|Cuma bize gelmek ister misin?|I'd love to [come/join you].|[Gelmeyi/Size katılmayı] çok isterim.
+We're having dinner at seven.|Yedide akşam yemeği yiyeceğiz.|Should I bring [anything/a dessert]?|[Bir şey/Tatlı] getireyim mi?
+Just yourself! Do you know the address?|Sen gel yeter! Adresi biliyor musun?|Can you text me [the address/the location]?|Bana [adresi/konumu] mesajla atabilir misin?
+Of course. See you on Friday.|Tabii. Cuma görüşürüz.|I'm looking forward to [it/seeing you].|[Sabırsızlanıyorum/Seni görmeyi dört gözle bekliyorum].
+I'm glad you could make it!|Gelebildiğine sevindim!|Thanks for [inviting me/having me].|[Davet ettiğin/Beni ağırladığın] için teşekkürler.
+
+A|Sağlık|💊|Eczanede|Eczacı
+What can I help you with?|Nasıl yardımcı olabilirim?|I need something for [a cough/a cold].|[Öksürük/Soğuk algınlığı] için bir şey lazım.
+Is it for you?|Sizin için mi?|It's for [me/my father].|[Benim/Babam] için.
+Do you have any questions?|Herhangi bir sorunuz var mı?|How often should [I take it/he take it]?|Ne sıklıkla [almalıyım/almalı]?
+The instructions are on the label.|Talimatlar etikette yazıyor.|Could you explain [this part/the instructions]?|[Bu kısmı/Talimatları] açıklayabilir misiniz?
+Of course. Anything else?|Tabii. Başka bir şey var mı?|Does it cause [drowsiness/any side effects]?|[Uyku hâli/Herhangi bir yan etki] yapar mı?
+
+A|Okul ve iş|🤝|İlk iş günü|İş arkadaşın
+Welcome to the team!|Ekibe hoş geldin!|Thanks, I'm happy to [be here/join the team].|Teşekkürler, [burada olduğuma/ekibe katıldığıma] sevindim.
+Have you found your desk?|Masanı buldun mu?|Could you show me [where it is/the way]?|Bana [nerede olduğunu/yolu] gösterebilir misin?
+Here we are. Do you need anything?|İşte geldik. Bir şeye ihtiyacın var mı?|How do I [sign in/connect to the network]?|Nasıl [oturum açarım/ağa bağlanırım]?
+Ask the person next to you.|Yanındaki kişiye sor.|Who should I talk to about [my schedule/the project]?|[Programım/Proje] hakkında kiminle konuşmalıyım?
+Our manager can help.|Yöneticimiz yardımcı olabilir.|Thanks for [showing me around/your time].|[Bana etrafı gösterdiğin/Vakit ayırdığın] için teşekkürler.
+
+B|Seyahat|🛎️|Otel odasını değiştir|Resepsiyonist
+How is your room?|Odanız nasıl?|I'm afraid there's a problem with [the shower/the heating].|Maalesef [duşta/ısıtmada] bir sorun var.
+When did you notice it?|Ne zaman fark ettiniz?|I noticed it as soon as I [arrived/woke up].|[Gelir gelmez/Uyanır uyanmaz] fark ettim.
+We can send someone later.|Daha sonra birini gönderebiliriz.|Would it be possible to [change rooms/get it fixed sooner]?|[Oda değiştirmek/Daha erken tamir ettirmek] mümkün mü?
+We have another room upstairs.|Üst katta başka bir odamız var.|Is there an extra charge for [that room/the upgrade]?|[O oda/Oda yükseltmesi] için ek ücret var mı?
+No, it's the same price.|Hayır, aynı fiyat.|In that case, I'll [take it/move upstairs].|O hâlde [o odayı alayım/üst kata geçeyim].
+
+B|Günlük işler|📦|Geciken kargo|Müşteri temsilcisi
+How can I help today?|Nasıl yardımcı olabilirim?|I'm calling about [a delayed delivery/my order].|[Geciken bir teslimat/Siparişim] hakkında arıyorum.
+When was it due?|Ne zaman gelmesi gerekiyordu?|It was supposed to arrive [yesterday/last week].|[Dün/Geçen hafta] gelmesi gerekiyordu.
+It says delivered on my screen.|Ekranımda teslim edildi görünüyor.|I haven't received [the package/anything yet].|[Paketi almadım/Henüz hiçbir şey almadım].
+Let me check with the driver.|Şoförle görüşeyim.|Could you find out [where it went/who signed for it]?|[Nereye gittiğini/Kimin teslim aldığını] öğrenebilir misiniz?
+I'll look into it.|Araştıracağım.|Please keep me updated [by email/by phone].|Lütfen [e-postayla/telefonla] beni bilgilendirin.
+
+B|Okul ve iş|🗓️|Toplantıyı ertele|Ekip arkadaşın
+Are we still meeting at ten?|Hâlâ onda mı buluşuyoruz?|Something has come up [at home/at work].|[Evde bir iş çıktı/İş yerinde bir sorun çıktı].
+Do you need to cancel?|İptal mi etmen gerekiyor?|Could we move it to [this afternoon/tomorrow morning]?|[Bu öğleden sonraya/Yarın sabaha] alabilir miyiz?
+Let me check my calendar.|Takvimime bakayım.|I'm available [after three/before noon].|[Üçten sonra/Öğleden önce] müsaitim.
+Let's do it online instead.|Onun yerine çevrimiçi yapalım.|That works for me. Could you send [a link/an invite]?|Bana uyar. [Bağlantı/Davet] gönderebilir misin?
+Sure, I'll send it now.|Tabii, şimdi gönderirim.|Thanks for [being flexible/making time].|[Esnek davrandığın/Zaman ayırdığın] için teşekkürler.
+
+B|Alışveriş|🧾|Ürün iadesi|Mağaza görevlisi
+What can I do for you?|Nasıl yardımcı olabilirim?|I'd like to return [these shoes/this sweater].|[Bu ayakkabıları/Bu kazağı] iade etmek istiyorum.
+Is there anything wrong with the item?|Üründe bir sorun mu var?|It's not quite [what I wanted/the right size].|[Tam istediğim gibi değil/Bedeni pek uymadı].
+Have you got the receipt?|Fişiniz var mı?|I have [a digital copy/the original receipt].|[Dijital bir kopyası/Orijinal fiş] bende var.
+Would an exchange work for you?|Değişim sizin için uygun olur mu?|I'd prefer [a refund/store credit], if possible.|Mümkünse [para iadesi/mağaza çeki] tercih ederim.
+I'll arrange that for you.|Sizin için ayarlayacağım.|How long does it usually take [to process/to go through]?|[İşlem/Onay süreci] genellikle ne kadar sürer?
+
+B|Sosyal hayat|💬|Kibarca hayır de|Arkadaşın
+Do you want to go out tonight?|Bu akşam dışarı çıkalım mı?|I'd love to, but [I'm busy/I have plans].|Çok isterdim ama [meşgulüm/planım var].
+How about just a quick coffee?|Kısa bir kahve molasına ne dersin?|I'm afraid I can't [make it tonight/stay out late].|Ne yazık ki [bu akşam gelemem/geç saate kadar dışarıda kalamam].
+No worries. Maybe another time?|Sorun değil. Başka zaman olur mu?|Could we do [next Friday/this weekend] instead?|Onun yerine [gelecek cuma/bu hafta sonu] olur mu?
+That should work.|Sanırım olur.|I'll let you know [tomorrow/as soon as I can].|[Yarın/İlk fırsatta] sana haber veririm.
+Sounds good.|Kulağa iyi geliyor.|Thanks for [understanding/thinking of me].|[Anlayışın/Beni düşündüğün] için teşekkür ederim.
+
+B|Ulaşım|🚆|Tren bağlantısını kaçır|Bilet görevlisi
+What's happened?|Ne oldu?|I missed my connection because [my train was late/the platform changed].|[Trenim geciktiği/Peron değiştiği] için aktarmayı kaçırdım.
+Where are you headed?|Nereye gidiyorsunuz?|I'm trying to get to [Oxford/the airport].|[Oxford'a/Havalimanına] ulaşmaya çalışıyorum.
+There's another train at six.|Altıda başka bir tren var.|Will my ticket still be valid [on that train/this evening]?|Biletim [o trende/bu akşam] hâlâ geçerli olur mu?
+Yes, you can use it.|Evet, kullanabilirsiniz.|Do I need to [change trains/reserve a seat]?|[Tren değiştirmem/Koltuk ayırtmam] gerekiyor mu?
+No, it's a direct service.|Hayır, doğrudan gidiyor.|Could you tell me [which platform to use/where to wait]?|[Hangi perona gideceğimi/Nerede bekleyeceğimi] söyler misiniz?
+
+B|Yeme içme|🍽️|Yanlış siparişi düzelt|Garson
+How is everything?|Her şey nasıl?|Excuse me, I think there's been [a mistake/a mix-up].|Pardon, sanırım bir [hata/karışıklık] oldu.
+What did you order?|Ne sipariş etmiştiniz?|I asked for [the salad/the fish], not the chicken.|Tavuk değil, [salata/balık] istemiştim.
+I'm sorry about that.|Bunun için üzgünüm.|Would you mind [checking the order/taking this back]?|[Siparişi kontrol eder/Bunu geri götürür] müsünüz?
+Of course. It may take ten minutes.|Elbette. On dakika sürebilir.|That's fine, as long as [it's fresh/it comes soon].|[Taze olduğu sürece/Çok gecikmezse] sorun yok.
+Here's your meal.|İşte yemeğiniz.|I appreciate [your help/you sorting that out].|[Yardımınız için/Bunu çözdüğünüz için] teşekkür ederim.
+
+B|Günlük işler|🔧|Evde tamir iste|Ev sahibi
+Is everything okay in the apartment?|Dairede her şey yolunda mı?|There's a leak [under the sink/in the bathroom].|[Lavabonun altında/Banyoda] su sızıntısı var.
+How bad is it?|Ne kadar kötü?|It's getting [worse/harder to manage].|[Giderek kötüleşiyor/Baş etmesi zorlaşıyor].
+I can call a plumber.|Bir tesisatçı çağırabilirim.|Could you arrange for someone to come [today/this week]?|[Bugün/Bu hafta] birinin gelmesini ayarlayabilir misiniz?
+Would tomorrow morning work?|Yarın sabah uygun mu?|I'll be home [until noon/all morning].|[Öğlene kadar/Sabah boyunca] evde olacağım.
+I'll confirm the time later.|Saati daha sonra netleştiririm.|Please let me know [in advance/before they arrive].|Lütfen [önceden/gelmeden önce] haber verin.
+
+C|Okul ve iş|💼|Toplantıda itiraz et|Yönetici
+Are we all in agreement?|Hepimiz aynı fikirde miyiz?|I see your point, but I have reservations about [the timeline/the cost].|Ne demek istediğinizi anlıyorum ama [takvim/maliyet] konusunda çekincelerim var.
+What concerns you most?|Sizi en çok ne endişelendiriyor?|My main concern is that we're underestimating [the workload/the risks].|En büyük endişem [iş yükünü/riskleri] hafife alıyor olmamız.
+Do you have an alternative?|Bir alternatifiniz var mı?|What if we [ran a trial/revised the scope] first?|Önce [bir deneme yapsak/kapsamı gözden geçirsek] nasıl olur?
+Would that address your concerns?|Bu, endişelerinizi giderir mi?|To some extent, provided we [review the results/set clear limits].|[Sonuçları incelersek/Net sınırlar koyarsak] bir ölçüde.
+Can we agree on that?|Bunda anlaşabilir miyiz?|I'm happy to proceed on [that basis/those terms].|[Bu temelde/Bu şartlarla] ilerlemekten memnuniyet duyarım.
+
+C|Sosyal hayat|🫶|Yanlış anlaşılmayı çöz|Arkadaşın
+Your comment sounded a bit harsh.|Yorumun biraz sert geldi.|I'm sorry it came across as [criticism/a personal attack].|[Eleştiri/Kişisel saldırı] gibi algılandığı için üzgünüm.
+What were you trying to say?|Ne demek istemiştin?|What I meant was that we needed [more time/a clearer plan].|Demek istediğim [daha fazla zamana/daha net bir plana] ihtiyacımız olduğuydu.
+I felt left out.|Kendimi dışlanmış hissettim.|I can see why you felt [that way/overlooked].|Neden [öyle/görmezden gelinmiş] hissettiğini anlayabiliyorum.
+How can we avoid this next time?|Bir dahaki sefere bunu nasıl önleyebiliriz?|I'll make a point of [asking you first/keeping you informed].|[Önce sana sormaya/Seni bilgilendirmeye] özellikle dikkat edeceğim.
+I'm glad we talked.|Konuştuğumuza sevindim.|I appreciate you [bringing it up/being honest with me].|[Konuyu açmanı/Bana karşı dürüst olmanı] takdir ediyorum.
+
+C|Alışveriş|📃|Sözleşmeyi netleştir|Satış temsilcisi
+Shall we go ahead with the contract?|Sözleşmeyi onaylayalım mı?|Before I commit, could you clarify [the cancellation policy/the payment terms]?|Karar vermeden önce [iptal koşullarını/ödeme şartlarını] açıklar mısınız?
+Everything is covered in the agreement.|Her şey sözleşmede yer alıyor.|Could you walk me through [the key points/the exceptions]?|[Önemli noktaları/İstisnaları] adım adım anlatabilir misiniz?
+The standard fee applies.|Standart ücret geçerli.|Am I right in thinking that includes [tax/delivery]?|Buna [verginin/teslimatın] dahil olduğunu doğru mu anladım?
+Yes, that's correct.|Evet, doğru.|Would you be able to confirm that [in writing/by email]?|Bunu [yazılı olarak/e-postayla] teyit edebilir misiniz?
+Certainly. Shall we sign now?|Tabii. Şimdi imzalayalım mı?|I'd rather [sleep on it/review the details] before signing.|İmzalamadan önce [bir gece düşünmeyi/ayrıntıları incelemeyi] tercih ederim.
+
+C|Okul ve iş|🎯|Geri bildirim iste|Danışman
+How do you think the presentation went?|Sence sunum nasıl geçti?|I think there was room for improvement in [the opening/the conclusion].|Bence [açılışta/sonuç kısmında] geliştirebileceğim noktalar vardı.
+Was there anything in particular?|Özellikle bir şey var mıydı?|I'd value your perspective on [the pace/the overall structure].|[Hız/Genel yapı] konusundaki görüşünüz benim için değerli olur.
+Some sections felt rushed.|Bazı bölümler aceleye gelmiş gibiydi.|Could you pinpoint [where I lost you/which parts felt rushed]?|[Hangi noktada anlatımın koptuğunu/Hangi kısımların aceleye geldiğini] tam olarak söyleyebilir misiniz?
+The transition to the results was abrupt.|Sonuçlara geçiş birdenbire oldu.|Would it help if I [added a summary/paused between sections]?|[Bir özet eklesem/Bölümler arasında duraksasam] faydası olur mu?
+That would make a difference.|Bu fark yaratır.|I'll take that into account when I [revise the slides/rehearse next time].|[Slaytları düzenlerken/Bir dahaki provada] bunu dikkate alacağım.
