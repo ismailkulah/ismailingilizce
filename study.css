@@ -122,3 +122,22 @@ header:has(#learnnav:not([hidden])){height:auto;gap:10px;padding:15px 4%}
 #classSave{background:#fff0bd;margin-bottom:15px}
 #classSave:disabled{opacity:1;color:#433356}
 @media(max-width:800px){.hero h2{font-size:clamp(22px,6vw,26px)}}
+#feedback:not(:empty){margin:15px auto;padding:15px;border-radius:17px;background:#f6f3ff;text-align:left}
+.rating,.coachRow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.rating{justify-content:space-between;font-size:16px;margin-bottom:15px}
+.rating strong{font-size:36px;color:#5034cb;letter-spacing:-1px}
+.rating strong span{font-size:18px}
+.spokenWords{display:flex;gap:9px;flex-wrap:wrap}
+.spokenWords button{padding:8px 10px;font-size:17px;min-height:55px;box-shadow:0 2px var(--ink)}
+.spokenWords .good{background:#c8f7db}.spokenWords .again{background:#ffd39c}
+.spokenWords span{display:block;font-size:12px;text-align:center;margin-top:4px}
+#feedback p,.exercise .fine{font-size:14px}
+.coachRow{padding:9px 0;border-top:1px solid #d8d2f0}
+.coachRow b{margin-right:auto}
+.coachRow button{padding:8px;font-size:14px}
+#task [data-act=record]{background:#ffdf6e;font-size:17px}
+#task [data-act=record].live{background:#ffc9ce}
+#recording{font-size:15px}
+#drill{padding:12px;background:#fff0bd;border-radius:14px;margin:12px 0}
+#drill b{display:block;font-size:26px;margin-bottom:12px}
+#autoScore{min-height:0;width:18px;height:18px;vertical-align:middle;accent-color:var(--purple)}

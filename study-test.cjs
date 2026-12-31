@@ -45,7 +45,7 @@ async function test(){
    for(const k of ['word','grammar','read','talk','listen','order','write','voice']){
      await act(k);await fits()
      if(k==='voice'&&band==='A1-A2'){
-       await act('record');await p.waitForSelector('#recording:text("Sesin kaydediliyor")')
+       await p.uncheck('#autoScore');await act('record');await p.waitForSelector('#recording:text("Sesin kaydediliyor")')
        await p.waitForTimeout(350);await act('record');await p.waitForSelector('audio')
        assert(await p.locator('audio').evaluate(a=>a.src.startsWith('blob:')))
      }

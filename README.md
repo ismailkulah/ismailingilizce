@@ -23,6 +23,16 @@ Node.js ile `npm ci --ignore-scripts` ve `npm run build` çalıştır. `python3 
 
 Bugün ekranında seviyeni seç. Günlük dersler en fazla beş sorudan oluşur. Hedefini İlerlemem bölümünden 5, 10 veya 15 soru yapabilirsin. Zamanı gelen sorulara öncelik verilir. Doğru cevaplar 1, 3, 7, 14, ardından 30 gün sonra tekrar sırasına girer. Yanlışlarım ile beklemeden tekrar edebilirsin. Defterim bölümünde kelime arayabilir, yıldız koyabilir ve kayıtlı kelimelerle çalışabilirsin.
 
-Kayıtlar bu cihazın tarayıcısında kalır. Tarayıcı verileri silinirse ilerleme de silinir. Sesli pratikte mikrofon isteğe bağlıdır. Kaydı yalnızca kendin dinlersin, soru değiştiğinde silinir ve otomatik puan verilmez. Sınıf puanları bireysel istatistiklerden ayrıdır.
+Kayıtlar bu cihazın tarayıcısında kalır. Tarayıcı verileri silinirse ilerleme de silinir. Sesli pratikte mikrofon isteğe bağlıdır. Kaydın cihazında incelenir ve soru değiştiğinde silinir. Sınıf puanları bireysel istatistiklerden ayrıdır.
 
 İçerik derlemesi Python 3 gerektirir. Chrome ile bağımsız dersleri doğrulamak için `node study-test.cjs` çalıştır.
+
+## Telaffuz çalışması
+
+**Söyle ve puanla** düğmesine basıp örneği oku, sonra **Durdur** düğmesine bas. Kayıt en geç 20 saniyede biter. İlk otomatik analizde yaklaşık 136 MB model ve çalışma dosyası indirilir. Model tarayıcının izin verdiği ölçüde önbellekte tutulur. Ses kaydı puanlama için sunucuya gönderilmez. İstersen otomatik puanlamayı kapatıp yalnızca kendini dinleyebilirsin.
+
+Modelin algıladığı İngilizce sesler, sözlükteki olası Amerikan İngilizcesi söyleyişleriyle karşılaştırılır. Ses eklemeleri, atlamalar ve farklı sesler toplam puanı düşürür. Bazı yakın sesler kısmi puan alır. 80 altındaki kelimeler turuncu görünür. Kelimeye dokunarak örneğini dinle, **Tek çalış** ile yalnızca o kelimeyi tekrar söyle, sonra cümleye dön. Bu puan tahminidir. Kayıt kalitesi, aksan ve bağlı konuşma hatalı işaretlemelere yol açabilir. Vurgu ve tonlama ayrı ölçülmez.
+
+[HuBERT İngilizce fonem modeli](https://huggingface.co/ron-jo/hubert-base-phoneme-en-onnx) (Apache 2.0), [CMUdict](https://github.com/cmusphinx/cmudict) ve [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) kullanılır.
+
+Otomatik kontrol için aynı klasöre 16 kHz mono WAV biçiminde correct.wav (My sister plays the guitar), wrong.wav (My brother plays the guitar) ve single.wav (sister) test seslerini koy. `AUDIO_DIR=/test/klasörü node voice-test.cjs` komutu bu dosyaları geçici tarayıcı oturumunda kullanır. Kayıtları depoya ekleme.

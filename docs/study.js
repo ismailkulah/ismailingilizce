@@ -119,7 +119,7 @@ const Study=(()=>{
      const rows=ids(k).map(id=>db.memory[id]).filter(Boolean)
      const n=rows.reduce((a,r)=>a+r.n,0),ok=rows.reduce((a,r)=>a+r.ok,0)
      return `<button data-act="${k}">${name} · ${n?ok+' / '+n+' doğru':'Başla →'}${meter(ok,n||1)}</button>`
-   }).join('')}</div><p>Sesli pratik puanlanmaz. Kayıtlar bu tarayıcıya özeldir.</p>`
+   }).join('')}</div><p>Telaffuz tahminleri soru doğruluğuna dahil edilmez. Kayıtlar bu tarayıcıya özeldir.</p>`
  }
  function pageTo(next){
    stopAll();page=next
@@ -186,10 +186,17 @@ const Study=(()=>{
        item.body='<div id="formed"></div><div id="tiles"></div>'+btn('check','Kontrol et','go')
      }
      if(k==='voice'){
-       item.ask='Dinle, sesli tekrar et ve kendini dinle.'
+       item.ask='Cümleyi dinle, sesli oku ve puanını gör.'
+       item.scores=[]
        item.body=`<h2 lang="en">${esc(en)}</h2><p>${esc(w)} · ${esc(tr)}</p><div class="rowBtn">${listenBtns()}</div>
-       <hr><div class="rowBtn">${btn('record','● Sesimi kaydet')}</div><div id="recording" role="status"></div>
-       <p>Kayıt en fazla 20 saniye sürer ve bu sorudan çıkınca silinir. Mikrofon isteğe bağlıdır.</p>${btn('next','Pratik yaptım →','go')}`
+       <hr><div id="drill" hidden></div>
+       <div id="feedback" aria-live="polite"></div>
+       <div class="rowBtn">${btn('record','● Söyle ve puanla')}</div>
+       <div id="recording" role="status"></div>
+       <p class="fine">Kaydı bitirince durdur. En fazla 20 saniye kaydedilir. Sesin bu cihazda incelenir ve sorudan çıkınca silinir.</p>
+       <label class="fine"><input id="autoScore" type="checkbox" checked> Otomatik puanlama</label>
+       <p class="fine">İlk analiz için yaklaşık 136 MB indirilir. Wi-Fi önerilir.</p>
+       ${btn('next','Sonraki cümle →','go')}`
      }
    }else{
      const start=k==='read'?3:k==='listen'?2:1
@@ -269,34 +276,52 @@ const Study=(()=>{
      ${d.missed.map(id=>{const a=exercise(id);return `<blockquote><b>${esc(a.answer)}</b> · ${esc(a.note)}</blockquote>`}).join('')}
      <div class="rowBtn">${d.missed.length?btn('retry','Yanlışları çalış','go'):btn('daily','Yeni ders','go')}${btn('home','Ana sayfa')}</div></section>`)
  }
- function stopAll(){
+ function stopAll(keepModel=false){
    version++;stopVoice()
+   $('recording')?.querySelector('audio')?.pause()
+   if(!keepModel)Coach.cancel()
    if(recording){if(recording.state!=='inactive')recording.stop();recording.stream.getTracks().forEach(t=>t.stop());recording=null}
    if(recURL)URL.revokeObjectURL(recURL)
    recURL=null
  }
  async function record(b){
    if(recording?.state==='recording'){recording.stop();return}
-   stopAll()
+   stopAll(true)
    const nonce=version
+   const score=$('autoScore').checked,target=q.drill||q
+   const block=value=>{
+     for(const el of root.querySelectorAll('#task button:not([data-act="record"]),#autoScore'))el.disabled=value
+     b.classList.toggle('live',value)
+   }
    let stream
    try{
      b.disabled=true
      if(!window.MediaRecorder)throw Error()
-     stream=await navigator.mediaDevices.getUserMedia({audio:true})
+     stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})
      if(nonce!==version){stream.getTracks().forEach(t=>t.stop());return}
      const r=recording=new MediaRecorder(stream),parts=[]
      r.ondataavailable=e=>parts.push(e.data)
      r.onstop=()=>{
        stream.getTracks().forEach(t=>t.stop())
        if(version!==nonce)return
-       recURL=URL.createObjectURL(new Blob(parts,{type:r.mimeType}))
+       block(false)
+       const blob=new Blob(parts,{type:r.mimeType})
+       recURL=URL.createObjectURL(blob)
        $('recording').innerHTML='<audio controls></audio>'
        $('recording').firstChild.src=recURL
-       b.textContent='● Tekrar kaydet'
+       b.textContent='● Tekrar dene'
+       if(!score)return
+       b.disabled=true
+       Coach.analyze(blob,target.speak,({result,error})=>{
+         if(version!==nonce)return
+         b.disabled=false
+         if(error){$('feedback').textContent=error;return}
+         Coach.render(target,result)
+       })
      }
      $('recording').textContent='Sesin kaydediliyor…'
-     b.textContent='■ Durdur';r.start()
+     $('feedback').textContent=''
+     b.textContent='■ Durdur';r.start();block(true)
      setTimeout(()=>{if(r.state==='recording')r.stop()},20000)
    }catch{stream?.getTracks().forEach(t=>t.stop());flash('Mikrofon açılamadı. Dinleyip sesli tekrar edebilirsin.')}
    finally{b.disabled=false}
@@ -314,12 +339,31 @@ const Study=(()=>{
    if(choice!=null)answer(q.choices[+choice])
    if(place!=null){q.picked.push(+place);tiles()}
    if(remove!=null){q.picked.splice(+remove,1);tiles()}
+   if(b.dataset.hear!=null||b.dataset.slower!=null){
+     $('recording')?.querySelector('audio')?.pause()
+     speakEnglish((q.drill||q).words[b.dataset.hear??b.dataset.slower].word,b.dataset.slower!=null)
+     return
+   }
+   if(b.dataset.drill!=null||act==='sentence'){
+     stopAll(true)
+     const w=b.dataset.drill!=null?q.words[b.dataset.drill].word:''
+     q.drill=w?{speak:w,scores:[]}:null
+     $('drill').hidden=!w
+     $('drill').innerHTML=w?`<b lang="en">${esc(w)}</b>${btn('target','▶ Dinle')} ${btn('sentence','Cümleye dön')}`:''
+     $('feedback').textContent='';$('recording').textContent=''
+     root.querySelector('[data-act=record]').textContent=w?'● Kelimeyi söyle':'● Cümleyi tekrar dene'
+     if(w)speakEnglish(w,true)
+     return
+   }
    if(!act)return
    if(['home','book','stats','room'].includes(act))return pageTo(act)
    if(act==='filter'){filter=!filter;pageTo('book')}
    else if(act==='transcript')$('textHelp').hidden=!$('textHelp').hidden
    else if(act==='wordAudio')speakEnglish(get(q.ref).row[0])
-   else if(act==='say'||act==='slow')speakEnglish(q.speak,act==='slow')
+   else if(['say','slow','target'].includes(act)){
+     $('recording')?.querySelector('audio')?.pause()
+     speakEnglish(act==='target'?q.drill.speak:q.speak,act==='slow')
+   }
    else if(act==='record')record(b)
    else if(act==='check')answer(q.picked.map(i=>q.tiles[i]).join(' '))
    else if(act==='next')nextQuestion()
@@ -327,9 +371,11 @@ const Study=(()=>{
  }
  function init(invite){
    root.addEventListener('click',handle)
+   root.addEventListener('play',e=>{if(e.target.tagName==='AUDIO')stopVoice()},true)
    $('learnnav').onclick=handle
    root.oninput=e=>{if(e.target.id==='lookup'){search=e.target.value;entries()}}
    root.onchange=e=>{
+     if(e.target.id==='autoScore')root.querySelector('[data-act=record]').textContent=e.target.checked?'● Söyle ve puanla':'● Sesimi kaydet'
      if(e.target.id==='studyBand'){
        if(db.draft&&!confirm('Seviye değişince yarım ders kapanır. Cevapların korunur.')){e.target.value=db.band;return}
        db.draft=null;db.band=e.target.value;save();pageTo(page)
