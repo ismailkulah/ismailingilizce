@@ -1,5 +1,5 @@
 const Practice=(()=>{
- const links=`<div class="labLinks"><button data-act="mentor"><i>◉</i><span><b>Telaffuz koçum</b>Ses analizi ve haftalık gelişim</span>↗</button><button data-act="ai"><i>✦</i><span><b>AI sohbeti</b>İsteğe bağlı · 519 MB</span>↗</button></div>`
+ const links=`<div class="labLinks"><button data-act="mentor"><i>◉</i><span><b>Telaffuz koçum</b>Ses analizi ve haftalık gelişim</span>↗</button><button data-act="ai"><i>✦</i><span><b>AI sohbeti</b>Sesli ve yazılı · 519 MB</span>↗</button></div>`
  const key='luma.coach.v1'
  let log=[]
  try{log=JSON.parse(localStorage.getItem(key)||'[]').filter(x=>Number.isFinite(x.time)&&Array.isArray(x.words))}catch{}
@@ -38,10 +38,10 @@ const Practice=(()=>{
   return notes.length?'Öneri · '+text+' — '+notes.join(' '):''
  }
  function create({mount,voiceTools,setTarget,stopAll}){
-  let worker,mic,timer,history=[],active=false
+  let worker,voiceChat,timer,history=[],active=false
   function close(){
    clearTimeout(timer);worker?.terminate();worker=null;history=[];active=false
-   if(mic){mic.onresult=mic.onend=mic.onerror=null;mic.abort();mic=null}
+   voiceChat?.dispose();voiceChat=null
   }
   window.addEventListener('pagehide',()=>{if(active){close();$('study').replaceChildren()}})
   window.addEventListener('pageshow',e=>{if(e.persisted&&!$('study').childElementCount)document.querySelector('#learnnav button').click()})
@@ -80,6 +80,13 @@ const Practice=(()=>{
   function chat(band){
    active=true
    mount(`<section class="lab"><button data-act="conversation">← Konuşma</button><h1>AI sohbeti</h1>
+    <section id="liveTalk"><div class="talkMic" aria-hidden="true">🎙</div><div><b>Sesli sohbet</b>
+    <p id="liveStatus" role="status"></p></div>
+    <div class="liveOptions"><button id="installTalk" hidden></button>
+    <label><input id="autoTalk" type="checkbox"> Yanıttan sonra tekrar dinle</label>
+    <label><input id="slowTalk" type="checkbox"> Yavaş oku</label>
+    <button class="go" id="startTalk" disabled>Sesli sohbeti başlat</button><button id="endTalk" hidden>■ Durdur</button>
+    <small>Yalnızca cihaz içi İngilizce tanıma ve seslendirme kullanılır. Konuşman metne çevrilip otomatik gönderilir. Qwen dil bilgisini kontrol eder. Yanlış duyabilir veya gereksiz düzeltme önerebilir.</small></div></section>
     <article id="consent"><small>İSTEĞE BAĞLI · QWEN 2.5 · 0.5B</small><h2>İngilizce sohbeti cihazında dene</h2>
     <p>Ücretsiz sohbet modeli ve sözlük yaklaşık <b>519 MB</b>. İlk indirme için Wi-Fi önerilir. Model tarayıcında çalışır, RAM ve pil kullanır. Bazı telefonlarda yavaş olabilir veya açılmayabilir.</p>
     <p>İndirme Hugging Face üzerinden yapılır. Tarayıcı modeli saklayabilirse sonraki açılışta yeniden indirmez. Mesajlar gönderilmez ve bu ekrandan çıkınca silinir. Kişisel bilgi yazma. Yanıtlar ve düzeltmeler hatalı olabilir.</p>
@@ -110,8 +117,10 @@ const Practice=(()=>{
     for(const b of document.querySelectorAll('#formAI button,#dialogAI button,#roleAI'))b.disabled=value
     $('thinking').textContent=value?'Cihazında hazırlanıyor…':''
    }
+   let turn=null
    function reset(){
-    if(mic){mic.onresult=null;mic.abort()}
+    turn=null
+    voiceChat.stop()
     history=[];feed.replaceChildren();field.value='';hint.textContent='';stopVoice()
     const start=['What do you enjoy doing on weekends?','What would you like to order?','How can I help you today?','Could you tell me about your skills?'][role.selectedIndex]
     add('assistant',start);history.push({role:'assistant',text:start})
@@ -122,11 +131,7 @@ const Practice=(()=>{
     row.className=who;p.lang='en';p.textContent=text;row.append(p);feed.append(row)
     if(who==='assistant'){
      const b=document.createElement('button');b.textContent='▶ Dinle'
-     b.onclick=()=>{
-      const voice=window.speechSynthesis?.getVoices().find(v=>v.localService&&/^en[-_]/i.test(v.lang))
-      if(!voice)return flash('Cihazda yerel İngilizce ses bulunamadı.')
-      stopVoice();const u=new SpeechSynthesisUtterance(p.textContent);u.voice=voice;u.lang=voice.lang;speechSynthesis.speak(u)
-     }
+     b.onclick=()=>voiceChat.play(p.textContent)
      row.append(b)
     }
     feed.scrollTop=feed.scrollHeight
@@ -159,12 +164,27 @@ const Practice=(()=>{
       $('noteAI').textContent='Sık hatalar için anında ipucu al. Başka bir ifade için mesajındaki AI düzeltmesini dene. Kişisel bilgi paylaşma.'
       reset();return
      }
-     if(d.partial){bubble.textContent=d.partial;feed.scrollTop=feed.scrollHeight}
+     if(d.partial&&!turn?.checking){bubble.textContent=d.partial;feed.scrollTop=feed.scrollHeight}
      if(d.answer!=null){
       clearTimeout(timer)
+      if(turn?.checking){
+       const candidate=d.answer.trim().replace(/^["“]|["”]$/g,'')
+       const norm=t=>t.toLowerCase().replace(/[^a-z0-9]/g,'')
+       const fix=turn.rule||candidate
+       if(fix&&fix.length<=220&&norm(fix)!==norm(turn.text)){
+        turn.fix=fix;bubble.textContent='Öneri · '+fix
+        const repeat=document.createElement('button')
+        repeat.textContent='▶ Doğrusunu dinle';repeat.disabled=true
+        repeat.onclick=()=>voiceChat.play(fix);bubble.parentNode.append(repeat)
+       }else bubble.parentNode.remove()
+       turn.checking=false
+       if(voiceChat.valid(turn.token))return generate(false)
+       turn=null;lock(false);voiceChat.refresh();return
+      }
       bubble.textContent=(editing?'AI önerisi · ':'')+(d.answer||'Tekrar dene.')
       if(!editing&&d.answer)history.push({role:'assistant',text:d.answer})
       lock(false);feed.scrollTop=feed.scrollHeight
+      voiceChat.answer(turn?.token,turn?.fix,d.answer);turn=null
      }
     }
     worker.postMessage({init:true})
@@ -173,31 +193,22 @@ const Practice=(()=>{
     e.preventDefault()
     const text=field.value.trim().slice(0,180)
     if(!text||pending)return
-    if(mic){mic.onresult=null;mic.abort()}
+    voiceChat.stop();submit(text)
+   }
+   function submit(text,token){
     const tip=check(text)
     if(!ready){hint.textContent=tip||'Temel kontrolde eşleşme yok. “He have a car.” örneğini dene.';return}
     hint.textContent='';field.value=''
     const p=add('user',text),b=document.createElement('button')
     if(tip){const note=document.createElement('small');note.textContent=tip;p.after(note)}
-    b.textContent='AI ile düzelt';b.onclick=()=>generate(text);p.parentNode.append(b)
+    b.textContent='AI ile düzelt';b.onclick=()=>{voiceChat.stop();generate(text)};p.parentNode.append(b)
     history.push({role:'user',text});history=history.slice(-6)
-    generate(false)
+    if(token!=null){
+     turn={token,text,checking:true,rule:tip.split(' — ')[0].replace(/^Öneri · /,'')}
+     generate(text)
+    }else generate(false)
    }
-   const SR=window.SpeechRecognition||window.webkitSpeechRecognition
-   if(SR&&'processLocally' in SR.prototype){
-    const speak=$('dictate');speak.hidden=false
-    speak.onclick=()=>{
-     if(mic){mic.stop();return}
-     try{
-      mic=new SR();mic.lang='en-US';mic.processLocally=true
-      if(!mic.processLocally)throw Error()
-      mic.onresult=e=>{field.value=e.results[0][0].transcript.slice(0,180)}
-      mic.onend=()=>{mic=null;speak.textContent='● Konuş'}
-      mic.onerror=()=>{hint.textContent='Yerel İngilizce dikte açılamadı. Cümleyi yazabilirsin.'}
-      mic.start();speak.textContent='■ Durdur'
-     }catch{mic=null;hint.textContent='Cihazda dikte kullanılamıyor.'}
-    }
-   }
+   voiceChat=createVoiceChat({field,send:submit,ready:()=>ready,pending:()=>pending})
   }
   return {close,open:(page,band)=>page==='mentor'?mentor():chat(band)}
  }

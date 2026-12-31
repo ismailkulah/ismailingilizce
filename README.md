@@ -54,3 +54,11 @@ AI sohbetinde **Modeli indir ve başla** yalnızca talep üzerine [Qwen2.5-0.5B-
 Son mesajlar bağlam olarak cihazdaki modele verilir. Uygulama sohbet geçmişini kalıcı olarak kaydetmez. Kişisel bilgi kullanma. Dikte yalnız yerel tanımayı destekleyen tarayıcılarda denenir. Dinleme için cihazda İngilizce ses gerekir. Dil bilgisi kuralları sınırlıdır, model de hata yapabilir.
 
 Testler için node check-dialogues.cjs, node conversation-test.cjs ve node practice-test.cjs çalıştır. CHAT=1 node practice-test.cjs gerçek modeli indirir ve örnek bir yanıt ile düzeltmeyi sınar.
+
+## Sesli AI sohbeti
+
+AI sohbetini aç, cihazda yerel İngilizce tanıma ve seslendirme desteğini kontrol et. Gerekirse tarayıcının İngilizce dil paketini indir. Qwen'i açıp **Sesli sohbeti başlat** düğmesine dokun. Kısa bir İngilizce cümle söyle. Tanınan metin cihazda işlenir. Varsa dil bilgisi önerisini ve ardından yanıtı dinle. Sesli modda iki model işlemi gerektiğinden yazılı sohbete göre bekleme süresi artabilir. Bu mod telaffuz puanlamaz.
+
+**Yanıttan sonra tekrar dinle** seçilirse seslendirme bitince mikrofon yeniden açılır. Durdur düğmesi, sayfadan çıkış ve sekmenin gizlenmesi dinlemeyi sonlandırır. Yerel tanıma veya yerel İngilizce ses yoksa yazılı sohbet kullanılabilir. **Dikte** ile otomatik göndermeden metni düzenleyebilirsin.
+
+node call-test.cjs ses arayüzlerini ve modeli taklit eder. REAL=1 node call-test.cjs mikrofon ve seslendirmeyi taklit ederken gerçek Qwen modelini indirip çalıştırır.

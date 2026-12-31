@@ -31,3 +31,14 @@
 .soundline{height:6px;background:#dda843;position:relative;margin:18px 6px}
 .soundline i{width:14px;height:14px;border-radius:50%;background:var(--ink);position:absolute;top:-4px;transform:translateX(-50%)}
 @media(max-width:680px){.labLinks{grid-template-columns:1fr;gap:12px}.labLinks button{padding:12px}.labLinks span{font-size:14px}.labLinks b{font-size:18px}.labLinks i{font-size:22px;width:36px;line-height:36px}}
+#liveTalk{background:#cdf5e8;border:var(--line);box-shadow:4px 5px var(--ink);border-radius:22px;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px 16px;margin:10px 0 24px;padding:clamp(15px,3vw,26px)}
+#liveTalk b{font-size:21px}
+#liveStatus{margin:2px 0}
+.talkMic{border-radius:50%;background:#fff;width:54px;line-height:54px;text-align:center;font-size:28px}
+.listening .talkMic{background:#ff9797;box-shadow:0 0 0 6px #ff97974d}
+.liveOptions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.liveOptions label{display:flex;align-items:center;gap:6px}
+.liveOptions input{width:18px;height:18px;accent-color:var(--purple)}
+.liveOptions button{flex:1 1 190px}
+#endTalk{background:#ffada6}
+#liveTalk button:disabled{opacity:.58}

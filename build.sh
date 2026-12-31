@@ -18,3 +18,4 @@ cp phones.json coach.js phonemes.js voice-worker.js docs/
 cp node_modules/onnxruntime-web/dist/ort.wasm.min.js node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.mjs node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.wasm docs/vendor/
 cp node_modules/cmu-pronouncing-dictionary/license docs/vendor/phones-license.txt
 cp practice.css practice.js rhythm.js chat-worker.js docs/
+cp voice-chat.js docs/
