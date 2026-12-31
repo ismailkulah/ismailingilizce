@@ -141,7 +141,7 @@ const Study=(()=>{
    document.body.classList.toggle('inRoom',room)
    app.hidden=!room;root.hidden=room
    document.querySelectorAll('#learnnav button').forEach(b=>b.setAttribute('aria-current',b.dataset.act===page?'page':'false'))
-   if(room){window.scrollTo(0,0);return}
+   if(room){root.replaceChildren();window.scrollTo(0,0);return}
    if(next==='ai'||next==='mentor')return lab.open(next,db.band)
    if(next==='conversation')return conversation.home()
    if(next==='quiz')return question()
@@ -309,13 +309,15 @@ const Study=(()=>{
      if(!window.MediaRecorder)throw Error()
      stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})
      if(nonce!==version){stream.getTracks().forEach(t=>t.stop());return}
-     const r=recording=new MediaRecorder(stream),parts=[]
+     const mime=['audio/mp4','audio/webm;codecs=opus','audio/webm'].find(t=>MediaRecorder.isTypeSupported?.(t))
+     const r=recording=new MediaRecorder(stream,mime?{mimeType:mime}:{}),parts=[]
      r.ondataavailable=e=>parts.push(e.data)
      r.onstop=()=>{
        stream.getTracks().forEach(t=>t.stop())
        if(version!==nonce)return
        block(false)
-       const blob=new Blob(parts,{type:r.mimeType})
+       const blob=new Blob(parts,{type:r.mimeType||parts[0]?.type})
+       if(!blob.size){$('recording').textContent='Ses alınamadı. Tekrar dene.';b.textContent='● Tekrar dene';return}
        recURL=URL.createObjectURL(blob)
        $('recording').innerHTML='<audio controls></audio>'
        $('recording').firstChild.src=recURL
@@ -381,6 +383,9 @@ const Study=(()=>{
    else begin(act)
  }
  function init(invite){
+   document.addEventListener('visibilitychange',()=>{
+     if(document.hidden&&recording?.state==='recording')recording.stop()
+   })
    root.addEventListener('click',handle)
    root.addEventListener('play',e=>{if(e.target.tagName==='AUDIO')stopVoice()},true)
    $('learnnav').onclick=handle

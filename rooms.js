@@ -16,7 +16,7 @@ async function engine(){
  const base=new URL('./vendor/',location.href).href
  const py=await loadPyodide({indexURL:base})
  await Promise.all(['game.py','levels.py','content.py','chain.py','levels.json','words.json'].map(async file=>{
-   const response=await fetch('./'+file)
+   const response=await fetch('./'+file+'?v=mobile1')
    if(!response.ok)throw Error('Oyun paketi yüklenemedi.')
    py.FS.writeFile(file,new Uint8Array(await response.arrayBuffer()))
  }))
@@ -108,25 +108,27 @@ async function send(obj){
  const conn=await connect()
  const id=++serial
  const storage='luma-player-'+network.id
- const resume=sessionStorage.getItem(storage)||''
+ const resume=network.token||savedKey(storage)
  try{
    const result=await waitFor(new Promise(resolve=>{
      awaiting.set(id,resolve)
      conn.send(JSON.stringify({...obj,id,resume}))
    }),7000)
    const view=guestView(result)
-   if(view.key)sessionStorage.setItem(storage,view.key)
+   if(view.key){network.token=view.key;try{sessionStorage.setItem(storage,view.key)}catch{}}
    return view
  }finally{awaiting.delete(id)}
 }
+function savedKey(storage){try{return sessionStorage.getItem(storage)||''}catch{return ''}}
 async function joinRoom(form){
+ network.token=''
  network.code=form.elements.room.value.trim()
  network.pass=form.elements.pass.value.trim().toUpperCase()
  network.id=await roomId()
  await openPeer()
  const storage='luma-player-'+network.id
- const result=await send(sessionStorage.getItem(storage)?{op:'state'}:{op:'join',name:form.elements.nickname.value.trim()})
- if(result.error){sessionStorage.removeItem(storage);throw Error(result.error)}
+ const result=await send(savedKey(storage)?{op:'state'}:{op:'join',name:form.elements.nickname.value.trim()})
+ if(result.error){try{sessionStorage.removeItem(storage)}catch{};throw Error(result.error)}
  network.call=send
 }
 function landing(){

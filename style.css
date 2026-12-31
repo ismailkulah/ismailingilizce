@@ -157,3 +157,21 @@ main:has(.entry){grid-template-columns:1fr;padding-top:0;gap:16px}
 header{flex-wrap:wrap;height:auto;padding-block:13px}#exit{font-size:12px;min-height:30px}
 body:has(input[name=room]:valid) .entrance{grid-row:1}
 }
+.hostMode,#audioSettings div{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:16px 0}
+.hostMode button{flex:1;font-size:16px}
+.hostMode button[aria-pressed=true]{background:var(--ink);color:white}
+.options button:not(:disabled){cursor:pointer}
+#audioMenu,#exit{padding:9px 12px;font-size:14px;white-space:nowrap}
+#audioSettings{width:min(92%,540px);margin:10px auto 24px;border:var(--line);border-radius:20px;background:#fff1c5;padding:8px 20px;box-shadow:4px 5px var(--ink)}
+#audioSettings div{justify-content:space-between}
+#audioSettings p{font-size:15px;line-height:1.45}
+#audioSettings input{width:20px;height:20px;min-height:0;vertical-align:middle}
+@media(max-width:600px){
+body.inRoom header{height:auto;min-height:68px;flex-wrap:wrap;padding:12px 4%}
+body.inRoom header:has(#exit) .brand{display:none}
+body.inRoom #status{margin-right:auto;max-width:42%;overflow-wrap:anywhere}
+.hostMode button{font-size:14px;padding:10px 6px}
+.stage footer{flex-wrap:wrap}
+.stage h2,.rank b,.options button,#built{overflow-wrap:anywhere}
+}
+.speechPack{width:100%;font-size:15px}.speechPack summary{cursor:pointer;font-weight:700;padding:8px 0}

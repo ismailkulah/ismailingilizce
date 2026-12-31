@@ -19,3 +19,5 @@ cp node_modules/onnxruntime-web/dist/ort.wasm.min.js node_modules/onnxruntime-we
 cp node_modules/cmu-pronouncing-dictionary/license docs/vendor/phones-license.txt
 cp practice.css practice.js rhythm.js chat-worker.js docs/
 cp voice-chat.js docs/
+cp playback.js docs/
+cp dictation.js whisper-worker.js docs/

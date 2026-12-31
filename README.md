@@ -2,11 +2,11 @@
 
 [Luma Arcade’i aç](https://ismailkulah.github.io/ismailingilizce/)
 
-**Yeni oda kur** ile bir yönetici sekmesi açılır. QR kodu, davet bağlantısını ya da altı haneli numara ile sekiz karakterli parolayı arkadaşlarınla paylaş. Oyuncular kendi cihazlarında takma adla girer. Yönetici oynamak isterse davet bağlantısını ayrı bir sekmede açabilir.
+**Yeni oda kur** ile bir yönetici sekmesi açılır. QR kodu, davet bağlantısını ya da altı haneli numara ile sekiz karakterli parolayı arkadaşlarınla paylaş. Oyuncular kendi cihazlarında takma adla girer. Odayı kuran kişi varsayılan olarak “Oda sahibi” adıyla oynar. Lobi ekranındaki “Sadece yönet” ile oyuna girmeden sınıfı yönetebilir.
 
 A1–A2, B1–B2 ve C1–C2 seviyelerinde 15 oyun seçeneği bulunur. Word Chain için en az iki oyuncu gerekir. Sıra süresini ve kişi başına ipucu sayısını yönetici belirler. Kelime geçmişi sonuç ekranından indirilebilir.
 
-Oyun yönetici tarayıcısında çalışır. Bu sekmeyi açık ve ön planda tut. Sayfa yenilenirse veya kapanırsa oda ve geçici puanlar silinir. Katılımcı sayfayı yenilerse aynı sekmede aynı oda bilgileriyle geri dönebilir. Ses için cihazın İngilizce konuşma desteği gerekir. Rekabet amaçlı gözetimli sınavlar için tasarlanmamıştır.
+Oyun yönetici tarayıcısında çalışır. Bu sekmeyi açık ve ön planda tut. Sayfa yenilenirse veya kapanırsa oda ve geçici puanlar silinir. Katılımcı sayfayı yenilerse aynı sekmede aynı oda bilgileriyle geri dönebilir. Ses menüsünden yerel ses çıkışını dene. Yedek sesi elle seçebilirsin. Rekabet amaçlı gözetimli sınavlar için tasarlanmamıştır.
 
 Bağlantı kurulurken PeerJS Cloud ve WebRTC kullanılır. Oda kodu ve parola davet bağlantısının # bölümündedir. Oyun için ayrı parola üretilir. Paylaşımı katılımcılarla sınırla. Tarayıcılar arası bağlantıda taraflar ağ adreslerini görebilir. Bazı kurumsal ağlar veya mobil operatörler bağlantıyı engelleyebilir. Seslendirmede cihazın ayarına göre çevrimiçi ses hizmeti devreye girebilir.
 
@@ -51,7 +51,7 @@ Yıldızladığın ifadeler, yardım istediğin örnekler ve son çalışmanın 
 
 AI sohbetinde **Modeli indir ve başla** yalnızca talep üzerine [Qwen2.5-0.5B-Instruct ONNX](https://huggingface.co/onnx-community/Qwen2.5-0.5B-Instruct/tree/22942cb7d7ba4cc81bb4673549ca4d4614469b5e) sözlüğünü ve int8 modelini indirir (519 MB). Tarayıcı belleği gereksinimi dosya boyutunu aşar. İndirme sunucusu bağlantı bilgilerini görür. Dosya özetleri yüklemeden önce denetlenir. Önbelleği silmek için sohbetten çıkıp AI sohbeti → Modeli sil yolunu izle.
 
-Son mesajlar bağlam olarak cihazdaki modele verilir. Uygulama sohbet geçmişini kalıcı olarak kaydetmez. Kişisel bilgi kullanma. Dikte yalnız yerel tanımayı destekleyen tarayıcılarda denenir. Dinleme için cihazda İngilizce ses gerekir. Dil bilgisi kuralları sınırlıdır, model de hata yapabilir.
+Son mesajlar bağlam olarak cihazdaki modele verilir. Uygulama sohbet geçmişini kalıcı olarak kaydetmez. Kişisel bilgi kullanma. Dikte yalnız yerel tanımayı destekleyen tarayıcılarda denenir. Dinleme için cihazın İngilizce sesi veya yedek ses kullanılabilir. Dil bilgisi kuralları sınırlıdır, model de hata yapabilir.
 
 Testler için node check-dialogues.cjs, node conversation-test.cjs ve node practice-test.cjs çalıştır. CHAT=1 node practice-test.cjs gerçek modeli indirir ve örnek bir yanıt ile düzeltmeyi sınar.
 
@@ -59,6 +59,14 @@ Testler için node check-dialogues.cjs, node conversation-test.cjs ve node pract
 
 AI sohbetini aç, cihazda yerel İngilizce tanıma ve seslendirme desteğini kontrol et. Gerekirse tarayıcının İngilizce dil paketini indir. Qwen'i açıp **Sesli sohbeti başlat** düğmesine dokun. Kısa bir İngilizce cümle söyle. Tanınan metin cihazda işlenir. Varsa dil bilgisi önerisini ve ardından yanıtı dinle. Sesli modda iki model işlemi gerektiğinden yazılı sohbete göre bekleme süresi artabilir. Bu mod telaffuz puanlamaz.
 
-**Yanıttan sonra tekrar dinle** seçilirse seslendirme bitince mikrofon yeniden açılır. Durdur düğmesi, sayfadan çıkış ve sekmenin gizlenmesi dinlemeyi sonlandırır. Yerel tanıma veya yerel İngilizce ses yoksa yazılı sohbet kullanılabilir. **Dikte** ile otomatik göndermeden metni düzenleyebilirsin.
+**Yanıttan sonra tekrar dinle** seçilirse seslendirme bitince mikrofon yeniden açılır. Durdur düğmesi, sayfadan çıkış ve sekmenin gizlenmesi dinlemeyi sonlandırır. Yerel tanıma yoksa alternatif dikteyi veya yazılı sohbeti kullanabilirsin. **Dikte** ile otomatik göndermeden metni düzenleyebilirsin.
 
 node call-test.cjs ses arayüzlerini ve modeli taklit eder. REAL=1 node call-test.cjs mikrofon ve seslendirmeyi taklit ederken gerçek Qwen modelini indirip çalıştırır.
+
+## Telefonlarda ses ve dikte
+
+**Ses → Sesi dene** ile İngilizce örneğini dinle. Yerel İngilizce ses bulunamazsa veya başlatılamazsa yaklaşık 21 MB boyutundaki yedek ses devreye girer. Ses gelmiyorsa **Yedek İngilizce ses kullan** seçeneğini işaretle. Efekt ayarı yalnızca oyun seslerini etkiler. Yedek ses, [Flite WASI 0.1.1](docs/flite/COPYING) ve [browser_wasi_shim 0.4.2](docs/flite/LICENSE-MIT) kullanır. Bu dosyalar docs/flite içinde sürümlenir.
+
+**AI sohbeti → Telefon için alternatif dikte** ile [Whisper Tiny English](https://huggingface.co/Xenova/whisper-tiny.en/tree/79fb389fc764e7c395bd330e9531d9d32ada7049) cihazda çalıştırılabilir. İndirme isteğe bağlıdır (42 MB). Mikrofon izni gerekir. Cümleleri en fazla 15 saniyede söyle. Sessizlik algılanınca mikrofon kapanır. Ses tarayıcıda işlenir. Model hataları ve düşük bellek sınırlamaları olabilir. Dikte modelini aynı bölümden silebilirsin.
+
+Oyun motoru testleri için python3 -B room-test.py, telefon görünümünde tüm oyunlar için node mobile-room.cjs, yedek ses için node mobile-sound.cjs çalıştır. WebKit kuruluysa WEBKIT=1 kullanılabilir. Mikrofon simülasyonunda AUDIO_DIR içinde coffee.wav gerekir.

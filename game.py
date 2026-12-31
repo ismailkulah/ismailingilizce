@@ -15,7 +15,9 @@ def check(condition, message='Tur değişti, tekrar dene.'):
 
 class Game:
     def __init__(self):
-        self.people = {}
+        self.owner = secrets.token_urlsafe(18)
+        self.owner_profile = dict(name='Oda sahibi',score=0,seen=time.monotonic(),avatar=0)
+        self.people = {self.owner:self.owner_profile}
         self.phase = 'lobby'
         self.turn = self.number = 0
         self.level = 'A1-A2'
@@ -24,7 +26,7 @@ class Game:
         self.decks = {}
 
     def active(self):
-        return [k for k,p in self.people.items() if time.monotonic()-p['seen'] < 12]
+        return [k for k,p in self.people.items() if k==self.owner or time.monotonic()-p['seen'] < 12]
 
     def draw(self, key, rows):
         key = (self.level,key)
@@ -128,18 +130,19 @@ class Game:
     def tick(self):
         if self.phase=='chain':
             self.chain.expire(self)
-        if self.phase=='play' and time.monotonic()>=self.end:
+        if self.phase=='play' and (time.monotonic()>=self.end or (self.answers and not self.speaker and set(self.active())<=self.answers.keys())):
             self.phase='reveal'
 
     def action(self, data, host):
         self.tick()
-        key = data.get('key','')
+        key = (self.owner if self.owner in self.people else '') if host else data.get('key','')
         op = data['op']
         if op=='join':
             check(key not in self.people,'Zaten katıldın.')
             name=' '.join(str(data['name']).split())
             check(1<=len(name)<=18,'1–18 karakterlik bir isim seç.')
             check(len(self.people)<80,'Sınıf dolu.')
+            check(name.casefold()!=self.owner_profile['name'].casefold(),'Bu isim oda sahibine ayrıldı.')
             check(all(p['name'].casefold()!=name.casefold() for p in self.people.values()),'Bu isim alınmış.')
             key=secrets.token_urlsafe(18)
             self.people[key]=dict(name=name,score=0,seen=time.monotonic(),avatar=len(self.people)%6)
@@ -170,7 +173,13 @@ class Game:
                     self.phase='reveal'
             else:
                 check(host,'Yönetici gerekli.')
-                if op=='level' and self.phase=='lobby':
+                if op=='participate' and self.phase=='lobby':
+                    if data.get('playing'):
+                        check(len(self.people)<80 or self.owner in self.people,'Sınıf dolu.')
+                        self.people[self.owner]=self.owner_profile
+                    else:
+                        self.people.pop(self.owner,None)
+                elif op=='level' and self.phase=='lobby':
                     check(data.get('level') in PACKS,'Geçersiz seviye.')
                     self.level=data['level']
                 elif op=='start' and self.phase=='lobby' and data.get('mode')=='chain':
@@ -191,6 +200,7 @@ class Game:
                 elif op=='reset':
                     self.phase='lobby'
                     self.number=0
+                    self.speakers=[]
                     self.turn+=1
                     for p in self.people.values():
                         p['score']=0

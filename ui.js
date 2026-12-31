@@ -41,13 +41,14 @@ function art(i){
 let state, signature='', choice='mix', rounds=10, picked=[], audio, deadline, timer, seq=0, latest=0, pending=false
 function tone(notes=[500,750]){
  if(!audio)return
+ if(audio.state!=='running')audio.resume().catch(()=>{})
  notes.forEach((freq,i)=>{
  const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.11
  o.connect(g).connect(audio.destination);o.frequency.value=freq;g.gain.setValueAtTime(.09,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.start(t);o.stop(t+.26)
  })
 }
 $('sound').onclick=()=>{
- if(audio){audio.close();audio=null}else{audio=new AudioContext();tone()}
+ if(audio){audio.close();audio=null}else{try{audio=new (window.AudioContext||window.webkitAudioContext)();tone()}catch{audio=null;flash('Ses efekti açılamadı.')}}
  $('sound').textContent=audio?'Efekt açık':'Efekt kapalı'
 }
 function flash(msg){
@@ -69,7 +70,7 @@ async function request(op='state',fields={}){
  const sig=[s.turn,s.phase,s.key,s.host,s.done,s.kind,!!s.preview].join('/')
  if(sig!==signature){
    stopVoice();signature=sig;picked=[];render();window.scrollTo(0,0)
-   if(s.phase==='reveal')tone(s.points||s.host?[523,659,784,1047]:[320,260])
+   if(s.phase==='reveal')tone(s.points||!s.key?[523,659,784,1047]:[320,260])
    else if(s.phase==='play'||(s.phase==='chain'&&s.mine))tone()
    else if(s.phase==='final')tone([392,523,659,784,1047,1319])
  }
@@ -85,7 +86,9 @@ function joinInfo(){
  <hr><h3 id="online"></h3><div id="roster"></div></aside>`
 }
 function lobby(){
- return `<section><small>ENGLISH GAME ROOM</small><h1>Ne oynuyoruz<span>?</span></h1>${levelSelector()}
+ return `<section><small>ENGLISH GAME ROOM</small><h1>Ne oynuyoruz<span>?</span></h1>
+ <div class="hostMode"><button id="asPlayer" aria-pressed="${!!state.key}">Ben de oynuyorum</button><button id="asManager" aria-pressed="${!state.key}">Sadece yönet</button></div>
+ ${levelSelector()}
  <div class="cards">${['mix','chain',...ids.slice(10,-1),...ids.slice(1,10)].map(k=>`<button data-mode="${k}" style="--c:${modes[k][2]}">${art(ids.indexOf(k))}<div><strong>${modes[k][0]}</strong>${modes[k][1]}</div></button>`).join('')}</div>
  <div id="chainSettings" hidden><b>Kelime Zinciri</b><div class="settingsRow">
  <label>Kişi başı ipucu<input id="hintLimit" type="number" min="0" max="99" required value="2"></label>
@@ -100,16 +103,16 @@ function play(s){
  const tip={memory:'Az önce gördüğün beş kelimeden birinin Türkçe anlamını seç.',mystery:'İngilizce kelimeyi yaz. Her 10 saniyede bir ipucu açılır. Tek tahmin hakkın var.',dialogue:'What would you say next?',truth:'İngilizce tanım bu kelimeye ait mi?',listen:'Kaydı dinle ve doğru seçeneği bul.',dictate:'İngilizce kelimeyi dinle ve yaz. Tek cevap hakkın var.',emoji:'What do the emojis mean?',flip:'Choose the opposite.',clue:'Anlatıcıyı dinle, İngilizce kelimeyi yaz. İlk doğru cevap kazanır!',spell:'Harflere dokunarak İngilizcesini yaz.',meaning:'Which word matches this definition?',grammar:'Choose the missing word.',order:'Örnek cümleyi yeniden kur. Büyük harfle başla.'}[s.kind]
  let content=''
  if(s.secret)return `<small>SADECE SEN GÖRÜYORSUN</small><h2>${esc(s.secret)}</h2><p>İngilizce anlat. Hedefi ve şu kelimeleri söyleme!</p><div class="banned">${esc(s.banned.join(' · '))}</div>`
- if(s.done&&!s.host)return '<h2>Cevabın alındı ✓</h2><p>Sınıfı bekliyoruz…</p>'
+ if(s.done)return '<h2>Cevabın alındı ✓</h2><p>Sınıfı bekliyoruz…</p>'
  if(s.preview)return `<small>7 SANİYE · HAFIZANA AL</small><div class="flashWords" lang="en">${s.preview.map(w=>`<b>${esc(w)}</b>`).join('')}</div><p>Kelimeler kaybolunca Türkçe karşılığı bul.</p>`
  if(s.kind==='mystery'||s.kind==='dictate'){
-   content=s.host?'':'<form id="dictate"><input required autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Type here" maxlength="40"><button class="go">Gönder →</button></form>'
+   content=!s.key?'':'<form id="dictate"><input required autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Type here" maxlength="40"><button class="go">Gönder →</button></form>'
  }else if(s.kind==='clue'){
-   content=s.host?'<p>Anlatıcı hedef kelimeyi ve yasaklı üç kelimeyi kullanamaz. Kural ihlalinde turu bitir.</p>':'<form id="guess"><input required autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Your guess" maxlength="40"><button class="go">Tahmin et →</button></form>'
- }else if(['order','spell'].includes(s.kind)&&!s.host){
+   content=!s.key?'<p>Anlatıcı hedef kelimeyi ve yasaklı üç kelimeyi kullanamaz. Kural ihlalinde turu bitir.</p>':'<form id="guess"><input required autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Your guess" maxlength="40"><button class="go">Tahmin et →</button></form>'
+ }else if(['order','spell'].includes(s.kind)&&s.key){
    content='<div id="built"></div><div id="pool"></div><button id="undo">↶ Geri al</button> <button class="go" id="submit">Gönder →</button>'
  }else{
-   content=`<div class="${['order','spell'].includes(s.kind)?'pool':'options'}">${s.options.map((v,i)=>`<button data-option="${i}" ${s.host?'disabled':''}>${esc(v)}</button>`).join('')}</div>`
+   content=`<div class="${['order','spell'].includes(s.kind)?'pool':'options'}">${s.options.map((v,i)=>`<button data-option="${i}" ${!s.key?'disabled':''}>${esc(v)}</button>`).join('')}</div>`
  }
  const [line,intent]=s.prompt.split('\n').reverse()
  return `<p>${esc(intent||tip)}</p><h2 lang="en">${esc(line)}${s.kind==='clue'?' anlatıyor':''}</h2>${s.kind==='mystery'?'<div id="hints"></div>':''}${s.kind==='listen'?controls('sentence'):s.kind==='dictate'?controls('word'):''}${content}`
@@ -148,7 +151,7 @@ function render(){
  }else{
  const reveal=s.phase==='reveal',m=modes[s.kind]
  $('app').innerHTML=`<section class="box stage ${s.kind}" style="--c:${m[2]}"><div class="bar"><b>${m[0]}</b> ${badge()} ${s.number} / ${s.total}<strong id="clock"></strong></div>
- ${reveal?`<small>${s.host?s.correct+' KİŞİ PUAN ALDI':s.points?'HARİKA! +'+s.points:s.kind==='order'?'ÖRNEK CÜMLE':'DOĞRU CEVAP'}</small><h2 lang="en">${esc(s.answer)}</h2>${s.recap?`<div class="recap" lang="en">${s.recap.map(w=>w===s.word?`<mark>${esc(w)}</mark>`:esc(w)).join(' · ')}</div>`:''}${s.hints?`<div class="recap" lang="en">${esc(s.hints[1])}</div>`:''}<p>${esc(s.note)}</p>${s.word?controls('word'):''}${s.sentence?`<p class="example" lang="en">${esc(s.sentence)}</p>${controls('sentence')}`:''}${Study.classButton(s)}`:play(s)}
+ ${reveal?`<small>${s.host?s.correct+' KİŞİ PUAN ALDI'+(s.key?' · SEN +'+s.points:''):s.points?'HARİKA! +'+s.points:s.kind==='order'?'ÖRNEK CÜMLE':'DOĞRU CEVAP'}</small><h2 lang="en">${esc(s.answer)}</h2>${s.recap?`<div class="recap" lang="en">${s.recap.map(w=>w===s.word?`<mark>${esc(w)}</mark>`:esc(w)).join(' · ')}</div>`:''}${s.hints?`<div class="recap" lang="en">${esc(s.hints[1])}</div>`:''}<p>${esc(s.note)}</p>${s.word?controls('word'):''}${s.sentence?`<p class="example" lang="en">${esc(s.sentence)}</p>${controls('sentence')}`:''}${Study.classButton(s)}`:play(s)}
  ${s.host?`<footer><span id="count"></span><button class="go" id="${reveal?'next':'show'}">${reveal?s.number===s.total?'Sonuçlar':'Sonraki tur →':'Turu bitir'}</button></footer><button id="reset">Lobiye dön</button>`:''}</section>${s.host||reveal?ranks():''}`
  build()
  }
@@ -215,6 +218,7 @@ $('app').onclick=e=>{
  if(!b||b.disabled)return
  const {mode,rounds:n,option,tile}=b.dataset
  if(b.dataset.level && b.dataset.level!==state.level){tone([420,620]);request('level',{level:b.dataset.level})}
+ if(b.id==='asPlayer'||b.id==='asManager'){const playing=b.id==='asPlayer';if(playing!==!!state.key)request('participate',{playing})}
  if(mode||n){if(mode)choice=mode;else rounds=+n;tone([520]);update()}
  if(mode==='chain')$('chainSettings').scrollIntoView({block:'center',behavior:'smooth'})
  if(b.id==='start'){
@@ -224,6 +228,7 @@ $('app').onclick=e=>{
    }else request('start',{mode:choice,total:rounds})
  }
  if(b.id==='classSave')Study.classSave(b)
+ if(b.id==='copyInvite'&&!navigator.clipboard?.writeText)return prompt('Oda daveti',network.link)
  if(b.id==='copyInvite')navigator.clipboard.writeText(network.link).then(()=>flash('Davet bağlantısı kopyalandı.'),()=>prompt('Oda daveti',network.link))
  if(b.id==='saveWords'){
    const a=document.createElement('a')
@@ -246,20 +251,9 @@ function controls(track){
  const label=track==='word'?'Kelimeyi dinle':'Cümleyi dinle'
  return `<div class="voice"><button data-track="${track}">▶ ${label}</button><button data-track="${track}" data-slow="1">0,75× Yavaş</button></div>`
 }
-function stopVoice(){window.speechSynthesis?.cancel()}
+function stopVoice(){Playback.stop()}
 function playVoice(b){speakEnglish(state.spoken||state[b.dataset.track],!!b.dataset.slow)}
-function speakEnglish(text,slow=false){
- stopVoice()
- const synth=window.speechSynthesis
- if(!synth)return flash('Tarayıcıda İngilizce ses desteği yok.')
- const u=new SpeechSynthesisUtterance(text)
- const voices=synth.getVoices().filter(v=>/^en[-_]/i.test(v.lang))
- const v=voices.find(v=>/Samantha|Daniel|Google US English|Microsoft Aria/i.test(v.name))||voices.find(v=>v.lang==='en-US')||voices[0]
- if(v)u.voice=v
- u.lang=v?.lang||'en-US';u.rate=slow ? .65 : .88
- u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))flash('İngilizce ses yüklenemedi.')}
- synth.speak(u)
-}
+function speakEnglish(text,slow=false){Playback.speak(text,slow ? .66 : .88)}
 function onlineStart(){
  request()
  setInterval(()=>request(),950)
