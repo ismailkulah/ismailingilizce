@@ -148,7 +148,7 @@ function render(){
  }else{
  const reveal=s.phase==='reveal',m=modes[s.kind]
  $('app').innerHTML=`<section class="box stage ${s.kind}" style="--c:${m[2]}"><div class="bar"><b>${m[0]}</b> ${badge()} ${s.number} / ${s.total}<strong id="clock"></strong></div>
- ${reveal?`<small>${s.host?s.correct+' KİŞİ PUAN ALDI':s.points?'HARİKA! +'+s.points:s.kind==='order'?'ÖRNEK CÜMLE':'DOĞRU CEVAP'}</small><h2 lang="en">${esc(s.answer)}</h2>${s.recap?`<div class="recap" lang="en">${s.recap.map(w=>w===s.word?`<mark>${esc(w)}</mark>`:esc(w)).join(' · ')}</div>`:''}${s.hints?`<div class="recap" lang="en">${esc(s.hints[1])}</div>`:''}<p>${esc(s.note)}</p>${s.word?controls('word'):''}${s.sentence?`<p class="example" lang="en">${esc(s.sentence)}</p>${controls('sentence')}`:''}`:play(s)}
+ ${reveal?`<small>${s.host?s.correct+' KİŞİ PUAN ALDI':s.points?'HARİKA! +'+s.points:s.kind==='order'?'ÖRNEK CÜMLE':'DOĞRU CEVAP'}</small><h2 lang="en">${esc(s.answer)}</h2>${s.recap?`<div class="recap" lang="en">${s.recap.map(w=>w===s.word?`<mark>${esc(w)}</mark>`:esc(w)).join(' · ')}</div>`:''}${s.hints?`<div class="recap" lang="en">${esc(s.hints[1])}</div>`:''}<p>${esc(s.note)}</p>${s.word?controls('word'):''}${s.sentence?`<p class="example" lang="en">${esc(s.sentence)}</p>${controls('sentence')}`:''}${Study.classButton(s)}`:play(s)}
  ${s.host?`<footer><span id="count"></span><button class="go" id="${reveal?'next':'show'}">${reveal?s.number===s.total?'Sonuçlar':'Sonraki tur →':'Turu bitir'}</button></footer><button id="reset">Lobiye dön</button>`:''}</section>${s.host||reveal?ranks():''}`
  build()
  }
@@ -223,6 +223,7 @@ $('app').onclick=e=>{
      request('start',{mode:choice,hints:$('hintLimit').valueAsNumber,seconds:$('seconds').valueAsNumber})
    }else request('start',{mode:choice,total:rounds})
  }
+ if(b.id==='classSave')Study.classSave(b)
  if(b.id==='copyInvite')navigator.clipboard.writeText(network.link).then(()=>flash('Davet bağlantısı kopyalandı.'),()=>prompt('Oda daveti',network.link))
  if(b.id==='saveWords'){
    const a=document.createElement('a')
@@ -246,15 +247,16 @@ function controls(track){
  return `<div class="voice"><button data-track="${track}">▶ ${label}</button><button data-track="${track}" data-slow="1">0,75× Yavaş</button></div>`
 }
 function stopVoice(){window.speechSynthesis?.cancel()}
-function playVoice(b){
+function playVoice(b){speakEnglish(state.spoken||state[b.dataset.track],!!b.dataset.slow)}
+function speakEnglish(text,slow=false){
  stopVoice()
  const synth=window.speechSynthesis
  if(!synth)return flash('Tarayıcıda İngilizce ses desteği yok.')
- const u=new SpeechSynthesisUtterance(state.spoken||state[b.dataset.track])
+ const u=new SpeechSynthesisUtterance(text)
  const voices=synth.getVoices().filter(v=>/^en[-_]/i.test(v.lang))
  const v=voices.find(v=>/Samantha|Daniel|Google US English|Microsoft Aria/i.test(v.name))||voices.find(v=>v.lang==='en-US')||voices[0]
  if(v)u.voice=v
- u.lang=v?.lang||'en-US';u.rate=b.dataset.slow ? .65 : .88
+ u.lang=v?.lang||'en-US';u.rate=slow ? .65 : .88
  u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))flash('İngilizce ses yüklenemedi.')}
  synth.speak(u)
 }

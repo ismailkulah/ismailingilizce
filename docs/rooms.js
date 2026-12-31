@@ -135,7 +135,7 @@ function landing(){
  <h1>Birlikte oynayalım<span>!</span></h1>
  <div class="buddies">${art(0)}${art(1)}${art(2)}</div>
  <h2>15 oyun · 3 seviye</h2><p>Bir oda aç, daveti paylaş ve arkadaşlarınla farklı ağlardan oyna. Odayı yöneten sekme açık kalmalı.</p>
- <button id="createRoom" class="go">Yeni oda kur →</button></section>
+ <button id="roomHost" class="go">Yeni oda kur →</button></section>
  <section class="box entrance"><h2>Odaya katıl</h2>
  <form id="entryForm"><label>Oda numarası<input name="room" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="6 hane"></label>
  <label>Parola<input name="pass" type="password" required minlength="8" maxlength="8" autocomplete="off" placeholder="8 karakter"></label>
@@ -146,9 +146,10 @@ function landing(){
  const form=byId('entryForm')
  if(invite){
    form.elements.room.value=invite[1];form.elements.pass.value=invite[2]
-   form.elements.nickname.focus()
+   setTimeout(()=>form.elements.nickname.focus(),0)
  }
  async function start(host){
+   Study.lock(true)
    const controls=[...byId('app').querySelectorAll('button')]
    controls.forEach(b=>b.disabled=true)
    const msg=byId('notice')
@@ -167,12 +168,17 @@ function landing(){
      document.querySelector('header').append(exit)
      onlineStart()
    }catch(e){
+     Study.lock(false)
      network.peer?.destroy();network.conn=null;network.host=false
      byId('status').textContent='Tekrar dene'
      msg.textContent=e.message;flash(e.message)
      controls.forEach(b=>b.disabled=false)
    }
  }
- byId('createRoom').onclick=()=>start(true)
+ byId('roomHost').onclick=()=>start(true)
+ Study.init(invite)
+ byId('study').addEventListener('click',e=>{
+   if(e.target.closest('#createRoom')){Study.room();start(true)}
+ })
  form.onsubmit=e=>{e.preventDefault();e.stopPropagation();start(false)}
 }

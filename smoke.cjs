@@ -3,7 +3,7 @@ const http=require('node:http'),fs=require('node:fs')
 const server=http.createServer((req,res)=>{
  const name=new URL(req.url,'http://localhost').pathname.slice(1)||'index.html'
  if(!/^[a-zA-Z0-9._/-]+$/.test(name)||name.includes('..')||!fs.existsSync('docs/'+name)){res.writeHead(404);return res.end()}
- const type={js:'application/javascript',html:'text/html',wasm:'application/wasm',css:'text/css',json:'application/json'}[name.split('.').pop()]
+ const type={js:'application/javascript',html:'text/html',wasm:'application/wasm',css:'text/css',svg:'image/svg+xml',json:'application/json'}[name.split('.').pop()]
  res.setHeader('Content-Type',type||'application/octet-stream');fs.createReadStream('docs/'+name).pipe(res)
 })
 async function test(){
@@ -28,14 +28,18 @@ async function test(){
  await p.waitForSelector('#playerLevel')
  console.log('Guest joined')
  const bad=await page(url,390)
+ await bad.click('#learnnav [data-act=room]')
  await bad.fill('[name=room]',link.split('#')[1].split('-')[0]);await bad.fill('[name=pass]','11111111');await bad.fill('[name=nickname]','Denied');await bad.click('#entryForm button')
- await bad.waitForFunction(()=>!document.getElementById('createRoom')?.disabled && document.getElementById('status')?.textContent==='Tekrar dene')
+ await bad.waitForFunction(()=>!document.getElementById('roomHost')?.disabled && document.getElementById('status')?.textContent==='Tekrar dene')
  if(await h.evaluate(()=>state.online)!==1)throw Error('Unexpected admission')
  console.log('Wrong password rejected')
  await h.click('[data-level="B1-B2"]');await h.waitForSelector('[data-level="B1-B2"][aria-pressed=true]')
  await h.click('[data-mode=meaning]');await h.click('#start')
  await p.waitForSelector('.options button')
  await p.locator('.options button').first().click();await h.waitForSelector('#next');console.log('Round complete')
+ await p.click('#classSave')
+ if(!await p.evaluate(()=>JSON.parse(localStorage.getItem('ismailingilizce.study.v1')).review[0].startsWith('B1-B2/word/')))throw Error('Class review missing')
+ console.log('Class to notebook OK')
  h.on('dialog',d=>d.accept())
  await h.click('#reset')
  await h.waitForSelector('#copyInvite')
@@ -45,6 +49,7 @@ async function test(){
  console.log('Two independent rooms')
  const q=await page(url,390)
  const [code,pass]=link.split('#')[1].split('-')
+ await q.click('#learnnav [data-act=room]')
  await q.fill('[name=room]',code);await q.fill('[name=pass]',pass);await q.fill('[name=nickname]','Can');await q.click('#entryForm button')
  await q.waitForSelector('#playerLevel')
  await h.click('[data-mode=chain]');await h.click('#start')
